@@ -1,0 +1,146 @@
+[
+  {
+    "id": "small-change",
+    "path": "principles/README.md#small-change",
+    "name": "最小有效改动",
+    "rule": "写下一个目标行为，逐项说明每处改动如何影响它。把无关整理移出范围。"
+  },
+  {
+    "id": "data-structures",
+    "path": "principles/README.md#data-structures",
+    "name": "基础数据结构",
+    "rule": "列出读、写、排序与去重频率，先用列表、集合或映射表达，再按实测瓶颈替换。"
+  },
+  {
+    "id": "first-principles",
+    "path": "principles/README.md#first-principles",
+    "name": "第一性原理",
+    "rule": "从输入、允许的状态和必须成立的输出推导方案，标出可以推翻的既有约定。"
+  },
+  {
+    "id": "hypotheses",
+    "path": "principles/README.md#hypotheses",
+    "name": "检验假设",
+    "rule": "为最可能的两种解释各写一个不同的预测，先做能区分两者的最小观察。"
+  },
+  {
+    "id": "subtract",
+    "path": "principles/README.md#subtract",
+    "name": "先减后加",
+    "rule": "检查可删除的分支、重复转换和已有能力。新增抽象时说明解决了哪个现存问题。"
+  },
+  {
+    "id": "readability",
+    "path": "principles/README.md#readability",
+    "name": "降低阅读负担",
+    "rule": "用领域名标出关键状态，收拢分散的条件，让读者顺着主路径就能判断结果。"
+  },
+  {
+    "id": "outcomes",
+    "path": "principles/README.md#outcomes",
+    "name": "结果导向",
+    "rule": "把目标写成用户能观察的变化，并给出能判定失败的反例。"
+  },
+  {
+    "id": "experience",
+    "path": "principles/README.md#experience",
+    "name": "体验优先",
+    "rule": "走一遍首次使用、等待、失败和恢复，说明用户每一步能看到什么、能做什么。"
+  },
+  {
+    "id": "tradeoffs",
+    "path": "principles/README.md#tradeoffs",
+    "name": "比较方案",
+    "rule": "用同一组约束衡量至少两种选择，列出何时应改选另一种。"
+  },
+  {
+    "id": "tooling",
+    "path": "principles/README.md#tooling",
+    "name": "重复工作工具化",
+    "rule": "先记录两次重复操作的不变量和差异，把稳定步骤参数化，保留手动退出路径。"
+  },
+  {
+    "id": "domain",
+    "path": "principles/README.md#domain",
+    "name": "领域模型",
+    "rule": "用业务对象、事件与不变量描述问题，区分同名但生命周期不同的值。"
+  },
+  {
+    "id": "boundaries",
+    "path": "principles/README.md#boundaries",
+    "name": "边界校验",
+    "rule": "在外部输入进入系统处校验类型、范围和权限，明确异常值及错误的去向。"
+  },
+  {
+    "id": "types",
+    "path": "principles/README.md#types",
+    "name": "类型安全",
+    "rule": "把互斥状态表示为明确的变体，缩小未知值的类型，穷尽处理每种情况。"
+  },
+  {
+    "id": "idempotence",
+    "path": "principles/README.md#idempotence",
+    "name": "幂等",
+    "rule": "考虑同一请求被重试和中途失败后重放，列出只应发生一次的副作用。"
+  },
+  {
+    "id": "retire",
+    "path": "principles/README.md#retire",
+    "name": "迁移后清旧接口",
+    "rule": "列出调用者和回滚窗口，待迁移证据与移除许可齐备后再安排旧入口下线。"
+  },
+  {
+    "id": "isolate",
+    "path": "principles/README.md#isolate",
+    "name": "消除共享状态",
+    "rule": "指明每份可变数据的唯一所有者，检查并发写入和跨任务残留。"
+  },
+  {
+    "id": "evidence",
+    "path": "principles/README.md#evidence",
+    "name": "真实运行证明",
+    "rule": "记录环境、实际操作、预期与观察值。缺少运行证据时保留未验证标记。"
+  },
+  {
+    "id": "root-cause",
+    "path": "principles/README.md#root-cause",
+    "name": "根因修复",
+    "rule": "找到最早偏离预期的环节，解释它如何导致症状，用同一复现用例复核。"
+  },
+  {
+    "id": "stages",
+    "path": "principles/README.md#stages",
+    "name": "分阶段核验",
+    "rule": "每段指定输入、产物与通过条件，关键检查失败时停止依赖它的后续步骤。"
+  },
+  {
+    "id": "behavior",
+    "path": "principles/README.md#behavior",
+    "name": "测试可观察行为",
+    "rule": "以公开接口的输入、输出、错误或状态变化断言，避免绑定内部调用顺序。"
+  },
+  {
+    "id": "measure",
+    "path": "principles/README.md#measure",
+    "name": "解释测量数字",
+    "rule": "给出单位、样本、统计口径、基线和波动，交代差异是否足以支持结论。"
+  },
+  {
+    "id": "context",
+    "path": "principles/README.md#context",
+    "name": "管理上下文",
+    "rule": "只保留目标、决策依据、未决问题和可定位的证据，交接时去掉敏感内容。"
+  },
+  {
+    "id": "permission",
+    "path": "principles/README.md#permission",
+    "name": "可逆自主/必要请示",
+    "rule": "在已授权边界内选择可逆步骤。跨范围、外部或不可逆动作先说明影响并逐项请示。"
+  },
+  {
+    "id": "encode",
+    "path": "principles/README.md#encode",
+    "name": "经验编码为测试与约束",
+    "rule": "把一次失败提炼成能复现的最小反例和一条可反复执行的约束，标明适用范围。"
+  }
+]

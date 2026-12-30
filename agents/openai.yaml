@@ -1,0 +1,4 @@
+interface:
+  display_name: "agent-skillstack-wei"
+  short_description: "按任务选用工程技能与流程，整理交付步骤、权限范围和验收依据"
+  default_prompt: "请用 $agent-skillstack-wei 为当前工程任务选择流程，并给出可复核的交付物与验收清单。"
