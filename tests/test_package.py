@@ -1,9 +1,13 @@
 """Check the allowlisted source archive and the single-entry native build without writing."""
 import importlib.util
 from io import BytesIO
+import os
 from pathlib import Path, PurePosixPath
 import posixpath
 import re
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
 import unittest
 from zipfile import ZipFile
 
@@ -41,6 +45,49 @@ class Package(unittest.TestCase):
         self.assertIn("agents/openai.yaml", self.native)
         self.assertFalse(any(name.endswith((".py", ".json", ".ps1")) for name in self.native))
 
+    def test_default_selection_in_installed_entry(self):
+        meta = self.native["agents/openai.yaml"].decode("utf-8")
+        self.assertIn("policy:\n  allow_implicit_invocation: true", meta)
+        description = self.native["SKILL.md"].decode("utf-8").split("---")[1]
+        for entry in [description, self.native["START.md"].decode("utf-8")] + [
+            self.native["adapters/" + key + ".md"].decode("utf-8")
+            for key in ("generic", "codex", "cursor", "claude", "dsh")
+        ]:
+            for term in ["多步骤", "设计、排查、重构或验证", "无需点名", "状态查询",
+                         "单行小改", "简单安装确认", "直接处理", "不加载技能"]:
+                self.assertIn(term, entry)
+        for key in ("SKILL.md", "START.md", "adapters/dsh.md"):
+            self.assertIn("最多一张卡或一条流程", self.native[key].decode("utf-8"))
+
+    def test_zip_command_installs_once_and_preserves_edits(self):
+        with TemporaryDirectory(dir=ROOT, prefix="安装 验收 ") as tmp:
+            folder = Path(tmp)
+            archive = folder / (PKG.NAME + ".zip")
+            archive.write_bytes(PKG.archive(self.sources))
+            home = folder / "本地助手"
+            def run(*options):
+                return subprocess.run([sys.executable, "-IBS", archive.name, *options],
+                                      cwd=folder, env={**os.environ, "CODEX_HOME": str(home)},
+                                      capture_output=True, encoding="utf-8", timeout=20)
+            result = run()
+            self.assertEqual(result.returncode, 0, result.stderr)
+            dest = home / "skills" / PKG.NAME
+            self.assertEqual({f.relative_to(dest).as_posix(): f.read_bytes()
+                              for f in dest.rglob("*") if f.is_file()}, self.native)
+            self.assertFalse((home / "AGENTS.md").exists())
+            entry = dest / "SKILL.md"
+            before = entry.stat().st_mtime_ns
+            self.assertIn("已是当前版本", run().stdout)
+            self.assertEqual(entry.stat().st_mtime_ns, before)
+            entry.write_text("本地自定义", encoding="utf-8")
+            self.assertNotEqual(run().returncode, 0)
+            self.assertEqual(entry.read_text(encoding="utf-8"), "本地自定义")
+            other = folder / "另一个助手"
+            result = run("--skills-dir", str(other))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual((other / PKG.NAME / "SKILL.md").read_bytes(), self.native["SKILL.md"])
+            self.assertEqual(entry.read_text(encoding="utf-8"), "本地自定义")
+
     def test_native_links(self):
         for name, content in self.native.items():
             if not name.endswith(".md"):
@@ -59,7 +106,9 @@ class Package(unittest.TestCase):
         self.assertEqual(a, PKG.archive(self.sources))
         with ZipFile(BytesIO(a)) as zipfile:
             self.assertIsNone(zipfile.testzip())
-            self.assertEqual(zipfile.namelist(), ["agent-skillstack-wei/" + k for k in sorted(self.sources)])
+            self.assertEqual(zipfile.namelist(), ["__main__.py"] + [
+                "agent-skillstack-wei/" + k for k in sorted(self.sources)])
+            self.assertEqual(zipfile.read("__main__.py"), PKG.BOOT)
             for k, data in self.sources.items():
                 self.assertEqual(zipfile.read("agent-skillstack-wei/" + k), data)
 

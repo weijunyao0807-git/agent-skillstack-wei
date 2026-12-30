@@ -10,6 +10,12 @@ from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "agent-skillstack-wei"
+# The ZIP is a Python application. Only this bootstrap lives outside the source folder.
+BOOT = b'''import sys
+sys.path.insert(0, sys.argv[0] + "/agent-skillstack-wei/tools")
+from install import main
+raise SystemExit(main())
+'''
 MANIFEST = "tools/files.txt"
 NATIVE = ("skills/", "workflows/", "principles/", "adapters/")
 NATIVE_EXTRA = {"SKILL.md", "START.md", "ROUTES.md", "agents/openai.yaml",
@@ -58,12 +64,14 @@ def native_files(files):
 def archive(files):
     stream = BytesIO()
     with ZipFile(stream, "w") as bundle:
-        for name in sorted(files):
-            item = ZipInfo(f"{NAME}/{name}", date_time=(1980, 1, 1, 0, 0, 0))
+        entries = {f"{NAME}/{name}": data for name, data in files.items()}
+        entries["__main__.py"] = BOOT
+        for name, data in sorted(entries.items()):
+            item = ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
             item.create_system = 3
             item.external_attr = 0o100644 << 16
             item.compress_type = ZIP_STORED
-            bundle.writestr(item, files[name])
+            bundle.writestr(item, data)
     return stream.getvalue()
 
 

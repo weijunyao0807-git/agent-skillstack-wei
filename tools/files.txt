@@ -63,6 +63,7 @@ tests/test_package.py
 tests/test_text.py
 tests/windows.ps1
 tools/files.txt
+tools/install.py
 tools/package.py
 workflows/diagnose.md
 workflows/feature.md

@@ -15,7 +15,8 @@ def run(*args, code=0, entry="flow.py"):
         [sys.executable, "-IBS", str(ROOT / entry), *args],
         cwd=ROOT / "tests", capture_output=True, timeout=20,
     )
-    out, err = result.stdout.decode("utf-8"), result.stderr.decode("utf-8")
+    out = result.stdout.decode("utf-8").replace("\r\n", "\n")
+    err = result.stderr.decode("utf-8").replace("\r\n", "\n")
     if code != result.returncode:
         raise AssertionError(f"{args}: exit {result.returncode}, expected {code}.\n{out}\n{err}")
     return out, err
