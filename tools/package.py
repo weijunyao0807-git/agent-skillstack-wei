@@ -19,7 +19,7 @@ raise SystemExit(main())
 MANIFEST = "tools/files.txt"
 NATIVE = ("skills/", "workflows/", "principles/", "adapters/")
 NATIVE_EXTRA = {"SKILL.md", "START.md", "ROUTES.md", "agents/openai.yaml",
-                "docs/CONTRACT.md", "docs/EXAMPLES.md"}
+                "docs/CONTRACT.md", "docs/EXAMPLES.md", "LICENSE.md", "THIRD_PARTY_NOTICES.md"}
 
 
 def source_files():

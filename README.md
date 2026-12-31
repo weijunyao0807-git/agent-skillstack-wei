@@ -67,3 +67,7 @@ ZIP 源码归档名称为 agent-skillstack-wei.zip；Codex 原生安装目录构
 需求、架构、拆分、审查与复盘参考 Matt Pocock 的 [AI Hero 方法目录](https://www.aihero.dev/skills)及[公开项目说明](https://github.com/mattpocock/skills)。[27 项逐项对照](docs/METHODS.md)记录采用、合并和省略的理由，仅用于维护。没有安装或运行第三方技能，也不依赖其文件或服务。
 
 设计灵感来自 Lauren Tan（@poteto）的 pstack 能力清单：固定快照 [Cursor plugins / pstack (aa9d1df)](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack)，参考项目标注 MIT。这里保留易对应的能力标识，独立编写规则、流程、示例、注册表和本地工具；未下载、运行、安装或复制原 pstack 实现。本包不是 Cursor、Lauren Tan 或 OpenAI 的官方插件。
+
+## 开源许可
+
+本包自身可授权的原创部分采用 [MIT 许可证](LICENSE.md)。上游作者、来源及完整 MIT 许可见 [第三方声明](THIRD_PARTY_NOTICES.md)。本项目为独立维护的工程技能整合与适配，不宣称上游方法论为原创，也不代表原作者认可。源码包及原生安装包均随附两份许可文件。

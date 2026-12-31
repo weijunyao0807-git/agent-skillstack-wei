@@ -25,7 +25,7 @@ class Package(unittest.TestCase):
 
     def test_manifest_matches_source_only(self):
         expected = {".gitattributes", ".gitignore", "AGENTS.md", "README.md", "SKILL.md",
-                    "START.md", "ROUTES.md", "flow.py"}
+                    "START.md", "ROUTES.md", "flow.py", "LICENSE.md", "THIRD_PARTY_NOTICES.md"}
         for directory in ("adapters", "agents", "docs", "principles", "registry", "skills",
                           "tests", "tools", "workflows"):
             for f in (ROOT / directory).rglob("*"):
@@ -33,6 +33,15 @@ class Package(unittest.TestCase):
                     expected.add(f.relative_to(ROOT).as_posix())
         expected.add("tools/files.txt")
         self.assertEqual(set(self.sources), expected)
+
+    def test_license_notices_in_all_distributions(self):
+        for name in ("LICENSE.md", "THIRD_PARTY_NOTICES.md"):
+            self.assertEqual(self.native[name], self.sources[name])
+        notice = self.sources["THIRD_PARTY_NOTICES.md"]
+        self.assertIn(b"Copyright (c) 2026 Lauren Tan", notice)
+        self.assertIn(b"Copyright (c) 2026 Matt Pocock", notice)
+        self.assertEqual(notice.count(b"The above copyright notice and this permission notice"), 2)
+        self.assertIn(b"MIT License", self.sources["LICENSE.md"])
 
     def test_single_discovery_entry(self):
         self.assertEqual(PKG.NAME, "agent-skillstack-wei")
@@ -87,6 +96,25 @@ class Package(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual((other / PKG.NAME / "SKILL.md").read_bytes(), self.native["SKILL.md"])
             self.assertEqual(entry.read_text(encoding="utf-8"), "本地自定义")
+
+    def test_license_only_upgrade_preserves_known_prior_bundle(self):
+        sys.path.insert(0, str(ROOT / "tools"))
+        try:
+            import install
+            prior = {k: v for k, v in self.native.items()
+                     if k not in {"LICENSE.md", "THIRD_PARTY_NOTICES.md"}}
+            self.assertIn(install.fingerprint(prior), install.PREVIOUS)
+            with TemporaryDirectory(dir=ROOT) as tmp:
+                folder = Path(tmp)
+                dest = folder / PKG.NAME
+                for name, raw in prior.items():
+                    path = dest / name
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(raw)
+                install.install(folder, self.native)
+                self.assertEqual(install.snapshot(dest), self.native)
+        finally:
+            sys.path.remove(str(ROOT / "tools"))
 
     def test_native_links(self):
         for name, content in self.native.items():

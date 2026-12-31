@@ -13,6 +13,7 @@ from package import NAME, MANIFEST, native_files
 
 # Only exact, unmodified earlier native bundles are eligible for an upgrade.
 PREVIOUS = {
+    "9ad57aa42d33a6aebaf7e0c83259c62bb62743bd987320a592761b5817e106ed",
     "658fffffdb18dd517ab4ddde379165eae5b64c3fadbd3a7131414d4163d75628",
     "0a44115d2e56c81f0ed9f8a313d62b18d452f3134f1b4b5da61baf45da1a041a",
 }
@@ -61,14 +62,14 @@ def install(parent, desired):
     old = snapshot(dest) if dest.is_dir() else None
     if old == desired:
         return "已是当前版本", dest
-    if old is not None and (old.keys() != desired.keys() or fingerprint(old) not in PREVIOUS):
+    if old is not None and (not old.keys() <= desired.keys() or fingerprint(old) not in PREVIOUS):
         raise ValueError("已存在同名技能或自定义修改，原文件已保留")
     if old is None and dest.exists():
         raise ValueError("安装位置已被占用")
     parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix=".skill-install-", dir=parent) as tmp:
         stage = Path(tmp)
-        changed = [n for n in desired if old is None or old[n] != desired[n]]
+        changed = [n for n in desired if old is None or old.get(n) != desired[n]]
         for name in changed:
             p = stage / name
             p.parent.mkdir(parents=True, exist_ok=True)
@@ -82,6 +83,13 @@ def install(parent, desired):
             try:
                 for name in changed:
                     target = dest / name
+                    if name not in old:
+                        if target.resolve() != target or target.exists():
+                            raise ValueError("New license file already exists or is redirected")
+                        with target.open("xb") as handle:
+                            handle.write(desired[name])
+                        applied.append(name)
+                        continue
                     if target.resolve() != target or target.read_bytes() != old[name]:
                         raise ValueError("原技能在更新时发生变化，已停止")
                     (stage / name).replace(target)
@@ -92,7 +100,10 @@ def install(parent, desired):
                 for name in reversed(applied):
                     target = dest / name
                     if target.resolve() == target and target.read_bytes() == desired[name]:
-                        target.write_bytes(old[name])
+                        if name in old:
+                            target.write_bytes(old[name])
+                        else:
+                            target.unlink()
                 raise
     if snapshot(dest) != desired:
         raise ValueError("安装后内容核对失败")

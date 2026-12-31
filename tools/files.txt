@@ -1,10 +1,12 @@
 .gitattributes
 .gitignore
 AGENTS.md
+LICENSE.md
 README.md
 ROUTES.md
 SKILL.md
 START.md
+THIRD_PARTY_NOTICES.md
 adapters/README.md
 adapters/claude.md
 adapters/codex.md
