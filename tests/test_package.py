@@ -101,6 +101,23 @@ class Package(unittest.TestCase):
                 if fragment:
                     self.assertIn(f'id="{fragment}"'.encode(), self.native[target])
 
+    def test_method_coverage_stays_out_of_the_default_context(self):
+        table = self.sources["docs/METHODS.md"].decode("utf-8")
+        rows = re.findall(r"^\| \x60([a-z-]+)\x60 \| \[.+?\]\(\.\./(.+?)\) \|", table, re.M)
+        expected = """setup-matt-pocock-skills ask-matt grill-with-docs to-spec to-tickets
+            implement code-review retro wayfinder prototype research improve-codebase-architecture
+            diagnosing-bugs triage wizard implement-spec grill-me handoff to-questionnaire teach
+            wait-what writing-for-agents pr codebase-design domain-modeling grilling tdd""".split()
+        self.assertCountEqual([key for key, _ in rows], expected)
+        self.assertLess(len({path for _, path in rows}), len(expected))
+        for _, path in rows:
+            self.assertIn(path, self.sources)
+            self.assertIn(path.replace("/SKILL.md", "/rule.md"), self.native)
+        self.assertNotIn("docs/METHODS.md", self.native)
+        self.assertNotIn(b"METHODS.md", self.native["SKILL.md"])
+        for name in ("phases", "parallel-review", "refactor"):
+            self.assertIn(("workflows/" + name + ".md").encode(), self.native["SKILL.md"])
+
     def test_zip_determinism_and_members(self):
         a = PKG.archive(self.sources)
         self.assertEqual(a, PKG.archive(self.sources))

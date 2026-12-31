@@ -11,8 +11,11 @@ from zipfile import ZipFile, BadZipFile
 from package import NAME, MANIFEST, native_files
 
 
-# Fingerprint of the previous unmodified, single-entry text bundle.
-PREVIOUS = {"658fffffdb18dd517ab4ddde379165eae5b64c3fadbd3a7131414d4163d75628"}
+# Only exact, unmodified earlier native bundles are eligible for an upgrade.
+PREVIOUS = {
+    "658fffffdb18dd517ab4ddde379165eae5b64c3fadbd3a7131414d4163d75628",
+    "0a44115d2e56c81f0ed9f8a313d62b18d452f3134f1b4b5da61baf45da1a041a",
+}
 
 
 def fingerprint(files):

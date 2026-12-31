@@ -12,14 +12,14 @@
 
 | 目标与入口 | 交付 | 可单独选用的技能 |
 | --- | --- | --- |
-| [调查](workflows/investigate.md) | 一张假设对照表与优先观察点。 | [复述需求](skills/requirements/in-your-own-words/SKILL.md)、[追问根因](skills/understanding/why/SKILL.md) |
+| [调查](workflows/investigate.md) | 按影响归组的假设、证据、反例与下一次观察。 | [复述需求](skills/requirements/in-your-own-words/SKILL.md)、[追问根因](skills/understanding/why/SKILL.md) |
 | [缺陷修复](workflows/fix.md) | 复现说明、最小修复方向、前后对照与相邻回归表。 | [追问根因](skills/understanding/why/SKILL.md)、[设计测试先行的修复](skills/engineering/tdd/SKILL.md) |
 | [性能优化](workflows/optimize.md) | 有对照组的测量方案、瓶颈假设和回退线。 | [设计可比的测量](skills/verification/benchmark-checklist/SKILL.md)、[划定影响范围](skills/design/blast-radius/SKILL.md) |
 | [持续指标优化](workflows/metrics.md) | 逐轮实验记录表，标明候选、唯一变量、观察、保留决定与停止原因。 | [设计可比的测量](skills/verification/benchmark-checklist/SKILL.md)、[复盘过程](skills/collaboration/reflect/SKILL.md) |
 | [运行时诊断](workflows/diagnose.md) | 按时间排序的现场线索、候选原因和安全观察方案。 | [梳理实现路径](skills/understanding/how/SKILL.md)、[自主排查](skills/engineering/figure-it-out/SKILL.md) |
 | [追踪诊断](workflows/trace.md) | 按请求划分的关键路径、耗时归因与证据缺口。 | [梳理实现路径](skills/understanding/how/SKILL.md)、[汇报核验依据](skills/verification/show-me-your-work/SKILL.md) |
-| [功能开发](workflows/feature.md) | 最小行为方案、接口契约、失败恢复和验收矩阵。 | [澄清验收标准](skills/requirements/sharpen/SKILL.md)、[设计模块边界](skills/design/architect/SKILL.md)、[设计测试先行的修复](skills/engineering/tdd/SKILL.md) |
-| [重构](workflows/refactor.md) | 分步迁移说明、新旧行为对照和旧入口移除条件。 | [划定影响范围](skills/design/blast-radius/SKILL.md)、[精简实现](skills/engineering/unslop/SKILL.md) |
+| [功能开发](workflows/feature.md) | 从规格到可观察行为的最小改动、回退点和验收证据。 | [澄清验收标准](skills/requirements/sharpen/SKILL.md)、[设计模块边界](skills/design/architect/SKILL.md)、[设计测试先行的修复](skills/engineering/tdd/SKILL.md) |
+| [重构](workflows/refactor.md) | 接口前后对照、能隔离的变化及分步迁移计划。 | [划定影响范围](skills/design/blast-radius/SKILL.md)、[精简实现](skills/engineering/unslop/SKILL.md) |
 | [原型](workflows/prototype.md) | 可按步演示的文本原型、所用虚构数据和决策条件。 | [重新界定问题](skills/requirements/reframe/SKILL.md)、[对照评审方案](skills/design/arena/SKILL.md) |
 | [UI一致性](workflows/ui.md) | 组件差异表与按影响排序的修正和回归清单。 | [梳理状态图](skills/design/statechart/SKILL.md)、[划定影响范围](skills/design/blast-radius/SKILL.md) |
 | [技能编写](workflows/skill-author.md) | 可独立复制的技能正文与三个最小评估样例。 | [设计核验技能](skills/verification/create-verification-skill/SKILL.md)、[面向读者写技术说明](skills/communication/technical-writing/SKILL.md) |
@@ -28,10 +28,10 @@
 | [发布](workflows/release.md) | 本地发布说明草稿与放行、暂停、回退判据。 | [划定影响范围](skills/design/blast-radius/SKILL.md)、[面向读者写技术说明](skills/communication/technical-writing/SKILL.md) |
 | [长任务](workflows/long-task.md) | 带检查点、停止条件和恢复办法的任务计划。 | [组织任务](skills/navigation/poteto-mode/SKILL.md)、[接手文字上下文](skills/understanding/ketchup/SKILL.md) |
 | [自主并行合并](workflows/parallel-merge.md) | 仅给协作提案、集成前检查表和待授权清单。 | [规划协作](skills/collaboration/swarm/SKILL.md)、[划定影响范围](skills/design/blast-radius/SKILL.md) |
-| [并行待审](workflows/parallel-review.md) | 各范围的待审清单、证据和未决分歧，不整合变更。 | [规划协作](skills/collaboration/swarm/SKILL.md)、[汇报核验依据](skills/verification/show-me-your-work/SKILL.md) |
+| [并行待审](workflows/parallel-review.md) | 规格符合性与实现质量两份独立结论，默认顺序审查，停在待审。 | [划定影响范围](skills/design/blast-radius/SKILL.md)、[汇报核验依据](skills/verification/show-me-your-work/SKILL.md) |
 | [任务接续](workflows/resume.md) | 可信进度、环境差异、需重核事项与最小接续步骤。 | [接手文字上下文](skills/understanding/ketchup/SKILL.md)、[找回决策依据](skills/understanding/recall/SKILL.md) |
 | [安全暂停](workflows/pause.md) | 不改变现场的暂停交接单，包含未知状态。 | [接手文字上下文](skills/understanding/ketchup/SKILL.md)、[限制输出形式](skills/communication/no-prose/SKILL.md) |
-| [多阶段计划](workflows/phases.md) | 分阶段计划，每段包含输入、交付、出口、阻断项和回退点。 | [澄清验收标准](skills/requirements/sharpen/SKILL.md)、[设计模块边界](skills/design/architect/SKILL.md) |
+| [多阶段计划](workflows/phases.md) | 决策依赖图、可独立验收的纵向任务及当前可做项。 | [审视假设](skills/requirements/interrogate/SKILL.md)、[澄清验收标准](skills/requirements/sharpen/SKILL.md) |
 | [工作树清理](workflows/worktree-cleanup.md) | 只读分类表。缺少清单时给出待查字段，绝不执行清理。 | [划定影响范围](skills/design/blast-radius/SKILL.md)、[审视假设](skills/requirements/interrogate/SKILL.md) |
 | [PR创建](workflows/pr-draft.md) | 仅交付 PR 标题和正文草稿，明确未验证项与待补信息。 | [面向读者写技术说明](skills/communication/technical-writing/SKILL.md)、[汇报核验依据](skills/verification/show-me-your-work/SKILL.md) |
 
@@ -45,9 +45,9 @@
 ### 需求
 
 - [复述需求](skills/requirements/in-your-own-words/SKILL.md)　`in-your-own-words`　需要在着手前确认双方对任务理解一致时。
-- [澄清验收标准](skills/requirements/sharpen/SKILL.md)　`sharpen`　目标难以判断是否达成，或需求中有模糊程度词时。
+- [澄清验收标准](skills/requirements/sharpen/SKILL.md)　`sharpen`　把模糊需求整理成可验收的规格，或核对已有判据。
 - [重新界定问题](skills/requirements/reframe/SKILL.md)　`reframe`　需求直接指定了某个方案，但待解决的问题尚不清楚时。
-- [审视假设](skills/requirements/interrogate/SKILL.md)　`interrogate`　有大量未知条件，需要减少无效来回沟通时。
+- [审视假设](skills/requirements/interrogate/SKILL.md)　`interrogate`　澄清领域术语、关键假设与需保留的决策。
 
 ### 理解
 
@@ -60,7 +60,7 @@
 ### 设计
 
 - [划定影响范围](skills/design/blast-radius/SKILL.md)　`blast-radius`　需要评估一项改动可能波及谁以及怎样恢复时。
-- [设计模块边界](skills/design/architect/SKILL.md)　`architect`　需要在实现前明确职责、契约和迁移次序时。
+- [设计模块边界](skills/design/architect/SKILL.md)　`architect`　用小接口隔离易变的实现细节，评估模块边界。
 - [对照评审方案](skills/design/arena/SKILL.md)　`arena`　有多个备选方案，需要用统一标准判断取舍时。
 - [设计获准的 Bot 界面](skills/design/make-bot-ui/SKILL.md)　`make-bot-ui`　需要为获准的消息助手设计交互界面与可见权限时。
 - [梳理状态图](skills/design/statechart/SKILL.md)　`statechart`　交互或业务过程包含多种状态、重试和取消事件时。
@@ -69,7 +69,7 @@
 
 - [规划协作](skills/collaboration/swarm/SKILL.md)　`swarm`　任务可以切成相互独立、边界可说明的工作时。
 - [拟定能力与角色配置](skills/collaboration/setup-pstack/SKILL.md)　`setup-pstack`　需要为宿主拟定模型无关的角色与能力清单时。
-- [复盘过程](skills/collaboration/reflect/SKILL.md)　`reflect`　工作已结束或遭遇阻碍，需要从过程里找出可复用的改进时。
+- [复盘过程](skills/collaboration/reflect/SKILL.md)　`reflect`　从一次会话的偏差中找到能复测的改进。
 - [落实纠正](skills/collaboration/correct/SKILL.md)　`correct`　用户更正了事实、范围、偏好或验收规则时。
 
 ### 工程

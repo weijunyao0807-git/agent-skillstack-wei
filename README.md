@@ -22,6 +22,19 @@ python -IBS agent-skillstack-wei.zip
 
 完整目录见[路由索引](ROUTES.md)和[工程原则](principles/README.md)，权限、输入和验收格式见[统一契约](docs/CONTRACT.md)。
 
+## 如何选用
+
+| 当前需要 | 一个入口 | 交付重点 |
+| --- | --- | --- |
+| 澄清“预留”和“确认”的区别 | [审视假设](skills/requirements/interrogate/SKILL.md) | 术语、反例，必要时拟决策记录 |
+| 把讨论落到验收 | [澄清验收标准](skills/requirements/sharpen/SKILL.md) | 带编号的最小规格和非目标 |
+| 大任务先做什么 | [多阶段计划](workflows/phases.md) | 决策依赖、可独立演示的小任务和阻塞条件 |
+| 调整模块边界 | [重构](workflows/refactor.md) | 对照调用方需要知道的细节，验证新旧行为 |
+| 检查变更 | [并行待审](workflows/parallel-review.md) | 默认顺序完成规格与质量两项审查，分别给结论 |
+| 让同类失误更早暴露 | [复盘过程](skills/collaboration/reflect/SKILL.md) | 选择一处改进和两类复测样本 |
+
+按当前目标选一行即可。直接使用文字时，单张卡或单条流程已经包含必要判据。CLI 的 `plan` 也可直接命中单张卡，此时 JSON 中 `workflow` 为空，`path` 指向所选卡片。显式指定 `--flow` 可固定流程。
+
 ## 使用方法
 
 **Codex**　安装后新对话可以直接说“调查重复保存的缺陷，设计最小修复与回归用例”。入口为 [SKILL.md](SKILL.md)，不需要逐一注册规则卡。用户也可明确指定使用或跳过某项流程。
@@ -50,5 +63,7 @@ ZIP 源码归档名称为 agent-skillstack-wei.zip；Codex 原生安装目录构
 测试覆盖注册表完整性、路由、双语输入、文字约束、只读审计、降级、Windows 命令、打包清单和原生入口。宿主能否读取、执行、调用模型或完成任务，仍须在实际宿主中验证；其他平台的文字适配不等于其原生插件兼容性。
 
 ## 来源与归属
+
+需求、架构、拆分、审查与复盘参考 Matt Pocock 的 [AI Hero 方法目录](https://www.aihero.dev/skills)及[公开项目说明](https://github.com/mattpocock/skills)。[27 项逐项对照](docs/METHODS.md)记录采用、合并和省略的理由，仅用于维护。没有安装或运行第三方技能，也不依赖其文件或服务。
 
 设计灵感来自 Lauren Tan（@poteto）的 pstack 能力清单：固定快照 [Cursor plugins / pstack (aa9d1df)](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack)，参考项目标注 MIT。这里保留易对应的能力标识，独立编写规则、流程、示例、注册表和本地工具；未下载、运行、安装或复制原 pstack 实现。本包不是 Cursor、Lauren Tan 或 OpenAI 的官方插件。

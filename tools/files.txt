@@ -14,6 +14,7 @@ adapters/generic.md
 agents/openai.yaml
 docs/CONTRACT.md
 docs/EXAMPLES.md
+docs/METHODS.md
 flow.py
 principles/README.md
 registry/capabilities.json

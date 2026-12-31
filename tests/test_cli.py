@@ -99,6 +99,61 @@ class EntryPoint(unittest.TestCase):
             self.assertEqual(result["coordination"]["mode"], "serial")
         self.assertEqual(data("plan", "整理输入", "--flow", "ui")["route"]["method"], "explicit")
 
+    def test_named_engineering_outcomes_without_extra_cards(self):
+        cases = [
+            ("澄清领域术语并整理决策记录", "interrogate", ["GLOSSARY.md", "ADR", "无写入许可"]),
+            ("把讨论写成规格", "sharpen", ["S1", "反例", "非目标"]),
+            ("设计深模块", "architect", ["调用方", "公开契约", "错误"]),
+            ("复盘这次遗漏", "reflect", ["复测", "撤回", "未复测"]),
+        ]
+        for task, key, required in cases:
+            with self.subTest(task=task):
+                result = data("plan", task)
+                self.assertEqual(result["route"]["id"], key)
+                self.assertEqual(result["skills"], [key])
+                self.assertIsNone(result["workflow"])
+                self.assertEqual(result["path"], data("show", key)["path"])
+                for text in required:
+                    self.assertIn(text, result["prompt"])
+                self.assertEqual(result["safety"]["executed_actions"], [])
+        self.assertEqual(data("plan", "需求规格", "--flow", "feature")["workflow"], "feature")
+        self.assertEqual(data("plan", "暂停复盘")["workflow"], "pause")
+        self.assertNotEqual(data("plan", "不要复盘，只调查")["route"]["id"], "reflect")
+        run("plan", "进度", "--flow", "reflect", code=2)
+
+    def test_dependency_and_delivery_routes(self):
+        for task, flow, expected in [
+            ("按规格拆成小任务并标出依赖图", "phases", ["D1 → D2", "直接前置", "循环", "纵向任务"]),
+            ("按规格实现预约", "feature", ["纵向任务", "重试", "规格编号"]),
+            ("重构为深模块", "refactor", ["简单接口", "调用方", "迁移"]),
+            ("triage", "investigate", ["归组", "来源", "冲突"]),
+        ]:
+            with self.subTest(task=task):
+                result = data("plan", task)
+                self.assertEqual(result["workflow"], flow)
+                self.assertEqual(result["coordination"]["mode"], "serial")
+                self.assertEqual(result["assessment"]["status"], "not_run")
+                for word in expected:
+                    self.assertIn(word, result["prompt"])
+
+    def test_review_axes_and_delegation_boundaries(self):
+        for task, caps, expected in [
+            ("只做规格审查", [], "serial"),
+            ("代码审查", ["--cap", "delegation"], "serial"),
+            ("不要并行，审查代码", ["--cap", "delegation"], "serial"),
+            ("并行审查代码", [], "serial"),
+            ("并行审查代码", ["--cap", "delegation"], "suggestions_only"),
+        ]:
+            with self.subTest(task=task, caps=caps):
+                result = data("plan", task, *caps)
+                self.assertEqual(result["workflow"], "parallel-review")
+                self.assertIn("规格符合性", result["steps"][1])
+                self.assertIn("缺依据", result["steps"][1])
+                self.assertIn("实现质量", result["steps"][2])
+                self.assertEqual(result["coordination"]["mode"], expected)
+                self.assertEqual(result["safety"]["authorized_actions"], [])
+                self.assertEqual(result["safety"]["executed_actions"], [])
+
     def test_assistant_text_and_utf8(self):
         for adapter in ["codex", "cursor", "claude", "generic", "dsh"]:
             out, err = run("plan", "修复虚构表单 中文 空值", "--assistant", adapter)

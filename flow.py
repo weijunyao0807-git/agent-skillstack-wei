@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent
 ADAPTERS = ("generic", "codex", "claude", "cursor", "dsh")
 # Each schema specifies mandatory text fields, lists and optional fields.
 SCHEMA = {
-    "skills": ("path action check", "", "gates needs lanes template"),
+    "skills": ("path action check", "", "gates needs lanes template triggers"),
     "workflows": ("path", "triggers skills principles steps checks", "gates needs lanes"),
     "principles": ("path rule", "", ""),
     "gates": ("rule", "triggers", ""),
@@ -146,15 +146,16 @@ def matches(text, term, *, include_negated=False):
     return False
 
 
-def route_task(text, flows, override):
+def route_task(text, flows, override, skills):
     if override:
         if override not in flows:
             raise InvalidInput(f"未知流程 {override}，可用 list workflows 查看")
         return {"id": override, "method": "explicit", "candidates": []}
     ranked = []
     lead = re.sub(r"^(?:请|帮我|先|请帮我|麻烦|please\s+)+", "", text)
-    for key, flow in flows.items():
-        hits = [term for term in flow["triggers"] if matches(text, term)]
+    # Only cards with an explicit trigger compete with full workflows.
+    for key, entry in {**flows, **skills}.items():
+        hits = [term for term in entry.get("triggers", ()) if matches(text, term)]
         if hits:
             def score(term):
                 token = normalize(term)
@@ -215,13 +216,12 @@ def plan(args, catalog, adapters):
     if args.command == "skill":
         if args.id not in catalog["skills"]:
             raise InvalidInput(f"未知技能 {args.id}，可用 list skills 查看")
-        item = catalog["skills"][args.id]
-        skills, workflow = [item], None
         route = {"id": args.id, "method": "single", "candidates": []}
     else:
-        route = route_task(text, catalog["workflows"], args.flow)
-        item = workflow = catalog["workflows"][route["id"]]
-        skills = [catalog["skills"][key] for key in item["skills"]]
+        route = route_task(text, catalog["workflows"], args.flow, catalog["skills"])
+    workflow = catalog["workflows"].get(route["id"])
+    item = workflow or catalog["skills"][route["id"]]
+    skills = [catalog["skills"][key] for key in workflow["skills"]] if workflow else [item]
     sources = ([workflow] if workflow else []) + skills
     criteria = item.get("checks", []) + [s["check"] for s in skills]
 
@@ -234,6 +234,9 @@ def plan(args, catalog, adapters):
                 "guidance": cap["present" if key in known else "fallback"]}
                for key, cap in caps.items() if key in needs]
     lanes = item.get("lanes", []) if "delegation" in known else []
+    if item["id"] == "parallel-review" and not any(
+            matches(text, term) for term in ("并行", "parallel")):
+        lanes = []
     if route["method"] in ("ambiguous", "fallback"):
         lanes = []
 
@@ -286,7 +289,7 @@ def render(p, tables, intro):
     lines.extend("- " + tables["gates"][key]["rule"] for key in safety["gates"])
     lines += ["", "## 工作顺序", ""]
     if p["coordination"]["lanes"]:
-        lines.append("仅建议分工，未委派。确认宿主与权限后再考虑分配，当前助手最终复核。")
+        lines.append("仅建议分工，未委派。确有必要、可独立拆分且获准受控委派时才并行，当前助手最终复核。")
         lines.extend("- " + row for row in p["coordination"]["lanes"])
     else:
         lines.append(tables["capabilities"]["delegation"]["fallback"])
@@ -299,7 +302,7 @@ def render(p, tables, intro):
     for key in p["skills"]:
         skill = tables["skills"][key]
         lines += ["", f"**{skill['name']}**　{skill['action']}"]
-        if "template" in skill:
+        if "template" in skill and not p["workflow"]:
             lines += ["", "\x60\x60\x60text", skill["template"], "\x60\x60\x60"]
     if p["principles"]:
         lines += ["", "## 工程约束", ""]
