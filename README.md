@@ -1,10 +1,19 @@
 # agent-skillstack-wei · 通用 AI 工程技能栈
 
+[English](https://github.com/weijunyao0807-git/agent-skillstack-wei/blob/main/README.en.md) · [发行记录](https://github.com/weijunyao0807-git/agent-skillstack-wei/releases) · [贡献指南](https://github.com/weijunyao0807-git/agent-skillstack-wei/blob/main/CONTRIBUTING.md)
+
 只有多步骤的设计、排查、重构或验证任务才默认使用 agent-skillstack-wei，无需点名。闲聊、简单问答、状态查询、单行小改和简单安装确认直接处理，不加载技能。用户点名本包时使用，明确要求跳过或指定其他方法时从其选择。 每个任务最多一张卡或一条流程。复用会话中已有的有效内容，已授权范围不重复请示。
 
-## 一条指令安装
+## 安装与下载
 
-在可信的 `agent-skillstack-wei.zip` 所在目录执行，无需解压。需要本机已有 Python 3.10 或更新版本。
+当前 GitHub 提供源码，尚无正式 Release 附件。GitHub 自动生成的 Source code ZIP 不是可执行安装包。下载或克隆源码，在源码根目录运行：
+
+```shell
+python -B -m unittest discover -s tests -v
+python -B tools/package.py zip
+```
+
+这会在源码根目录生成 `agent-skillstack-wei.zip`。确认源码与安装包可信后，在可信的 `agent-skillstack-wei.zip` 所在目录执行，无需解压。需要本机已有 Python 3.10 或更新版本。
 
 ```shell
 python -IBS agent-skillstack-wei.zip
@@ -61,6 +70,17 @@ python -IBS agent-skillstack-wei.zip
 ZIP 源码归档名称为 agent-skillstack-wei.zip；Codex 原生安装目录构建在 dist/agent-skillstack-wei。构建程序只写入明确清单，没有网络或自动安装功能，拒绝覆盖不同内容。源码包可供任意助手读取；原生安装构建会把内部规则卡改为 rule.md 并同步所有链接，使宿主只发现根部的一项 SKILL.md。只把构建目录复制至已获用户许可的 Codex skills 路径，不要复制整个源码目录。
 
 测试覆盖注册表完整性、路由、双语输入、文字约束、只读审计、降级、Windows 命令、打包清单和原生入口。宿主能否读取、执行、调用模型或完成任务，仍须在实际宿主中验证；其他平台的文字适配不等于其原生插件兼容性。
+
+## 兼容与验证
+
+| 宿主 / 模式 | 支持范围 |
+| --- | --- |
+| Codex | 单一原生技能入口，实际发现和调用仍需目标宿主验证 |
+| Claude、Cursor、DSH 等 | 文字适配或直接提供规则卡，不代表各宿主均支持原生插件 |
+| Python 助手 | Python 3.10+，标准库、本地运行 |
+| Windows | 提供 PowerShell 冒烟测试；以本机执行许可为准 |
+
+目前没有可复现的节省 token 比例或任务成功率基准，不承诺具体提升。项目维护资料：[更新记录](https://github.com/weijunyao0807-git/agent-skillstack-wei/blob/main/CHANGELOG.md) · [发行与验证清单](https://github.com/weijunyao0807-git/agent-skillstack-wei/blob/main/docs/RELEASING.md) · [安全与隐私](https://github.com/weijunyao0807-git/agent-skillstack-wei/blob/main/SECURITY.md)。核心规则以简体中文为主，项目入口和维护资料提供中英双语。
 
 ## 来源与归属
 
