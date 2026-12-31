@@ -2,6 +2,12 @@
 
 This project acknowledges the following upstream works. It adapts engineering concepts and identifiers into a unified skill stack; these notices preserve their original attribution and licenses. The inclusion of these notices does not imply endorsement or claim that the upstream implementations are included verbatim.
 
+## 中文许可与归属说明 / Chinese summary
+
+本项目参考 Lauren Tan 的 pstack 能力清单及 Matt Pocock 的 Skills 方法，保留原作者版权和 MIT 许可全文。引用、改写和整合方法不等于宣称原创或受到原作者背书。上游来源、原始许可及适用版本如下。项目自身可授权的原创源代码和文档采用 MIT，允许使用、复制、修改、分发和销售，但须保留版权及许可声明；软件按现状提供、不提供担保。正式许可请以 [LICENSE.md](LICENSE.md) 及下方英文原文为准。中文仅供理解，不替换、修改上游条款。
+
+The Chinese summary is explanatory only; the original English license texts govern.
+
 ## Lauren Tan — pstack
 
 Source: https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack

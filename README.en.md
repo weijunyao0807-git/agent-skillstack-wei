@@ -69,7 +69,7 @@ Build native content with `python -B tools/package.py codex` to `dist/agent-skil
 
 ## License and attribution
 
-Project-authored licensable material is under [MIT](LICENSE.md). Full copyright and license notices appear in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Project-authored licensable material is under [MIT](LICENSE.md), which permits use, modification and distribution subject to retaining copyright and license notices. Full copyright and license notices appear in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 - Lauren Tan (@poteto): [pstack capability list](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack), fixed snapshot.
 - Matt Pocock: [skills](https://github.com/mattpocock/skills), with a [method crosswalk](docs/METHODS.md).
