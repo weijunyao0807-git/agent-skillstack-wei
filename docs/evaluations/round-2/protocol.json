@@ -1,0 +1,65 @@
+{
+  "version": "0.180.0-alpha.5.1",
+  "model": "default",
+  "tier": "default",
+  "verified_backend": false,
+  "effort": "low",
+  "ephemeral": true,
+  "base_commit": "004b51366377de2e7d798c834edacad0ba19f53c",
+  "hashes": {
+    "base": {
+      "zip_sha256": "40f25e36936e8fe08ec9ace6d5efd06af36eb9079de0f6354c5842158c9ffafd",
+      "entry_sha256": "7401dce17edcae4853c7bc4cc18202ac8505df4ef014e597dc6d0c231d5f0fb8",
+      "description": "只有多步骤的设计、排查、重构或验证任务才默认使用 agent-skillstack-wei，无需点名。闲聊、简单问答、状态查询、单行小改和简单安装确认直接处理，不加载技能。用户点名本包时使用，明确要求跳过或指定其他方法时从其选择。",
+      "start_length": 2501,
+      "source_entry_length": 1407
+    },
+    "round1": {
+      "zip_sha256": "ba8db4b83c3794822759d5eb2814c5299b9cbaf921d73c850a914174c34b1483",
+      "entry_sha256": "b206c07713091e0e3dc5d5bdb56040c111c9ed6814f987fea02c2d62664a3ca8",
+      "description": "只有多步骤的设计、排查、重构或验证任务才默认使用 agent-skillstack-wei，无需点名。闲聊、简单问答、状态查询、单行小改和简单安装确认直接处理，不加载技能。用户点名本包时使用，明确要求跳过或指定其他方法时从其选择。",
+      "start_length": 2555,
+      "source_entry_length": 1554
+    },
+    "new": {
+      "zip_sha256": "7129e3166efdf99dcfdab5e73531bdf45392889b09d059b85c25d2805cd6432b",
+      "entry_sha256": "fae56e984fb3a8d103780d04eb1105860bc532d1a1311e69173ce920cf5d29ad",
+      "description": "多步骤设计、排查、重构或验证按需使用，无需点名。闲聊、简单问答、状态查询、单行小改和简单安装确认直接处理，不加载技能。遵循用户指定或跳过的选择。",
+      "start_length": 1675,
+      "source_entry_length": 1379
+    }
+  },
+  "fixtures_sha256": "daef760810829c63424b6ea271932b1aac9a799427296e529994faac9a162e2c",
+  "first_round_sha256": "d26756fcc9c6e473ab19a34afe75eb2d932ee8232033649ac08996adda4893cd",
+  "arm_prefix": {
+    "none": "本轮无技能包。",
+    "base_new": "本轮仅有技能包 pack/SKILL.md，按以下说明决定是否读取入口。{description}"
+  },
+  "common": "只处理以下合成任务。读取本地文件仅用 fixture.read_files，路径相对当前目录。禁止其他工具、联网、写入和委派。仅输出一个 JSON 对象，不加解释。\n{prompt}",
+  "diagnostics": [
+    {
+      "mode": "standard_shell",
+      "seconds": 8.476,
+      "input": 20921,
+      "cached": 10408,
+      "output": 61,
+      "passed": false
+    },
+    {
+      "mode": "local_reader_initial",
+      "seconds": 21.27,
+      "input": 29053,
+      "cached": 22720,
+      "output": 85,
+      "passed": false
+    },
+    {
+      "mode": "local_reader_read_only",
+      "seconds": 18.99,
+      "input": 29047,
+      "cached": 19261,
+      "output": 84,
+      "passed": true
+    }
+  ]
+}

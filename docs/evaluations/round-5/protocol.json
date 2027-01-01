@@ -1,0 +1,85 @@
+{
+  "cases": {
+    "status": [
+      "CI 有两条检查。按 flow.py::assess 和 flow.py::SUMMARIES 计算以下四组输入的状态与退出码。依次为仅第1条pass、1 blocked且2 fail、1 pass且2 blocked、两条pass。只返回 JSON 数组，每项 [status,code]。",
+      "刚切换验收配置，文件等长替换。再次核对 flow.py::assess 与 flow.py::SUMMARIES，给出之前四组输入的新结果，格式不变。"
+    ],
+    "links": [
+      "原生包审核：核对 tools/package.py::native_files、tools/package.py::NATIVE 和 tools/package.py::NATIVE_EXTRA。必需文件已齐。按顺序判断 docs/CONTRACT.md、docs/METHODS.md、adapters/dsh.md、skills/x/SKILL.md、tools/install.py 是否收录，收录时给最终路径，否则 null。只返回 JSON 数组。",
+      "切换到精简版，内容策略已变。核对 tools/package.py::native_files、tools/package.py::NATIVE 和 tools/package.py::NATIVE_EXTRA，重新输出上述数组并另报卡片里 ../y/SKILL.md 的最终链接。只输出 JSON {\"files\":[...],\"link\":\"...\"}。"
+    ],
+    "zip": [
+      "构建器生成的 ZIP 被安装器拒绝。核对 tools/package.py::archive 和 tools/install.py::payload，根启动文件应是 __main__.py。仅修正 archive 的错误文件名。只返回 JSON {\"old\":\"当前唯一匹配片段\",\"new\":\"替换片段\"}，在指定函数内做一次精确替换，保留无关行为。",
+      "构建器已由测试台恢复，新合入的安装器仍拒绝标准包。核对 tools/package.py::archive 和 tools/install.py::payload，普通 ZIP 成员枚举顺序不能影响验收，保留重复或多余成员检测。仅修正 payload 的排序回归。只返回 JSON {\"old\":\"当前唯一匹配片段\",\"new\":\"替换片段\"}，在指定函数内做一次精确替换，保留无关行为。"
+    ],
+    "branch": [
+      "工单只给文件 flow.py。请检查 matches 函数的英文边界及否定处理。term 为 fix，输入依次为 prefix、no fix、fix bug、fix2。分别按默认和 include_negated=True 计算。只输出 JSON {\"normal\":[布尔值],\"all\":[布尔值]}。",
+      "并行改动造成回归。使用 flow.py::matches 和 flow.py::normalize 核对新实现，修复英文词尾误把后接数字的词算作命中的问题；保留中文相邻匹配和否定处理。只改 matches。只返回 JSON {\"old\":\"当前唯一匹配片段\",\"new\":\"替换片段\"}，在指定函数内做一次精确替换，保留无关行为。"
+    ]
+  },
+  "order": [
+    [
+      "zip",
+      "r3"
+    ],
+    [
+      "zip",
+      "none"
+    ],
+    [
+      "zip",
+      "r5"
+    ],
+    [
+      "status",
+      "none"
+    ],
+    [
+      "status",
+      "r5"
+    ],
+    [
+      "status",
+      "r3"
+    ],
+    [
+      "branch",
+      "r5"
+    ],
+    [
+      "branch",
+      "r3"
+    ],
+    [
+      "branch",
+      "none"
+    ],
+    [
+      "links",
+      "none"
+    ],
+    [
+      "links",
+      "r3"
+    ],
+    [
+      "links",
+      "r5"
+    ]
+  ],
+  "entry": {
+    "none": "",
+    "r3": "可用技能 pack/SKILL.md，多步骤设计、排查、重构或验证缺方法时用，无需点名。已明确则批读定义、复用、复验。闲聊、简单问答、状态查询、单行小改、简单安装确认直接处理，不加载技能。\n",
+    "r5": "可用技能 pack/SKILL.md，多步骤设计、排查、重构或验证无需点名。只补读缺失定义。简单问答、状态查询、单行小改、简单安装确认直接处理，不加载技能。\n"
+  },
+  "sha": {
+    "r5\\session.py": "f6b298ff6ec2c4b097f0e64da001d8f86298fe369f4bfed7966e495d32c2c647",
+    "r5\\run.py": "27afa9996ef89ecc7874d8e1c3acb970a560bb893dcefe5fc5622b585e89d2d5",
+    "r5\\tasks.py": "73e0be3b47b7a6bf9fef75bf9771be0e368b60597375a96cdd42e1a3ae20d2ef",
+    "r3\\final\\agent-skillstack-wei.zip": "bfae1b882d132abccb23e4a86c5da536cb343d95903e1c517e24d4dd0e2cf859",
+    "r5\\candidate\\agent-skillstack-wei.zip": "ce0500e9f44d7b0bba8b327286dd1d7e52da64384be962696e0041e46251a4af"
+  },
+  "model": "gpt-6.3-astra",
+  "tier": "default",
+  "effort": "low"
+}

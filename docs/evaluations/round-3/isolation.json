@@ -1,0 +1,13 @@
+{
+  "probe": "thread/start only; no model turn",
+  "present": true,
+  "source_count": 0,
+  "agents_loaded": false,
+  "ephemeral": true,
+  "isolated": true,
+  "environments": [],
+  "capabilityRoots": [],
+  "model": "gpt-6.3-astra",
+  "serviceTier": "default",
+  "session_sha256": "f6b298ff6ec2c4b097f0e64da001d8f86298fe369f4bfed7966e495d32c2c647"
+}

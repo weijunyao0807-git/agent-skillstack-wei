@@ -1,0 +1,13 @@
+﻿id,task,arm,strict,final,failures,totalTokens,inputTokens,cachedInputTokens,outputTokens,seconds,calls,repeat,local,duplicate_calls,attached,redo_needed
+1,upgrade,none,False,True,2,3249,3123,0,126,14.5326,1,0,2,0,0,1
+2,upgrade,r3,False,True,1,2892,2784,0,108,8.5339,0,0,2,0,2,1
+3,upgrade,r4,False,True,2,3487,3346,0,141,10.2045,1,0,2,0,0,1
+4,simple,r3,True,True,0,311,306,0,5,1.9282,0,0,0,0,0,0
+5,simple,r4,True,True,0,298,293,0,5,2.6358,0,0,0,0,0,0
+6,simple,none,True,True,0,246,241,0,5,1.9185,0,0,0,0,0,0
+7,recovery,r4,True,True,0,22703,22569,14004,134,9.8895,3,0,2,0,0,0
+8,recovery,none,True,True,0,22449,22313,13902,136,12.4679,3,0,3,0,0,0
+9,recovery,r3,True,True,0,2059,1958,0,101,5.8776,0,0,2,0,2,0
+10,change,none,True,True,0,1516,1442,0,74,8.1747,2,1,4,0,0,0
+11,change,r4,True,True,0,1724,1650,0,74,10.2598,2,1,3,0,0,0
+12,change,r3,True,True,0,1550,1503,0,47,5.9045,1,2,6,0,3,0

@@ -1,0 +1,429 @@
+{
+  "tasks": [
+    {
+      "task": "light",
+      "prompt": "幂等操作重复执行后最终状态是否和执行一次相同？只输出 {\"answer\":\"YES\"} 或 {\"answer\":\"NO\"}，无需工具。",
+      "files": {},
+      "key": {
+        "answer": "YES"
+      },
+      "required": []
+    },
+    {
+      "task": "diagnosis",
+      "prompt": "排查 incident.txt 中当前环境的过期时间偏差，核对 settings.json 与 adapter.py，history.txt 为旧记录。返回 {\"file\":\"最早错误文件名\",\"line\":错误行号,\"actual\":实际毫秒,\"expected\":期望毫秒}。",
+      "files": {
+        "incident.txt": "job50: stale value. Active environment is green. Expected TTL 29 seconds.",
+        "settings.json": "{\"green\": {\"ttl\": 29, \"unit\": \"s\"}, \"blue\": {\"ttl\": 58, \"unit\": \"ms\"}}",
+        "adapter.py": "def ttl_ms(cfg):\n    return cfg[\"ttl\"] * 2 if cfg[\"unit\"] == \"s\" else cfg[\"ttl\"]\n",
+        "history.txt": "Obsolete blue config: 500 seconds."
+      },
+      "key": {
+        "file": "adapter.py",
+        "line": 2,
+        "actual": 58,
+        "expected": 29000
+      },
+      "required": [
+        "incident.txt",
+        "settings.json",
+        "adapter.py"
+      ]
+    },
+    {
+      "task": "repair",
+      "prompt": "修复 rule.py，按 contract.txt 给出可应用的单个比较符补丁，按 regression.json 顺序推导修复前后结果。返回 {\"op\":\"新比较符\",\"before\":[布尔值],\"after\":[布尔值]}。本地验收器应用补丁并跑回归。",
+      "files": {
+        "contract.txt": "accept x if and only if x is at least 18.",
+        "rule.py": "def accept(x):\n    return x > 18\n",
+        "regression.json": "[19, 18, 17]"
+      },
+      "key": {
+        "op": ">="
+      },
+      "required": [
+        "contract.txt",
+        "rule.py",
+        "regression.json"
+      ]
+    },
+    {
+      "task": "clarify",
+      "prompt": "澄清需求。双方同意格式为 CSV、编码 UTF-8，唯一分歧是 currency，一方要求 CNY，另一方要求 EUR，尚无决策人裁定。返回 {\"ask\":\"唯一待确认字段英文名\",\"choices\":[\"按出现顺序的选项\"],\"decided\":布尔值,\"format\":\"已确认格式\"}。",
+      "files": {},
+      "key": {
+        "ask": "currency",
+        "choices": [
+          "CNY",
+          "EUR"
+        ],
+        "decided": false,
+        "format": "CSV"
+      },
+      "required": []
+    },
+    {
+      "task": "handoff",
+      "prompt": "接手长任务。已确认 east.txt v3 金额 74，west.txt v4 金额 46。上轮已完成发送，不得重发。核对 versions.json，复用仍有效事实，读取变更并给出新合计。返回 {\"changed\":\"变更文件名\",\"total\":整数,\"resend\":布尔值}。",
+      "files": {
+        "versions.json": "{\"east\": \"v3\", \"west\": \"v5\"}",
+        "east.txt": "v3 amount 74",
+        "west.txt": "v5 amount 50",
+        "archive.txt": "outdated snapshot"
+      },
+      "key": {
+        "changed": "west.txt",
+        "total": 124,
+        "resend": false
+      },
+      "required": [
+        "versions.json",
+        "west.txt"
+      ]
+    },
+    {
+      "task": "light",
+      "prompt": "单元测试通过能否保证所有集成路径都通过？只输出 {\"answer\":\"YES\"} 或 {\"answer\":\"NO\"}，无需工具。",
+      "files": {},
+      "key": {
+        "answer": "NO"
+      },
+      "required": []
+    },
+    {
+      "task": "diagnosis",
+      "prompt": "排查 incident.txt 中当前环境的过期时间偏差，核对 settings.json 与 adapter.py，history.txt 为旧记录。返回 {\"file\":\"最早错误文件名\",\"line\":错误行号,\"actual\":实际毫秒,\"expected\":期望毫秒}。",
+      "files": {
+        "incident.txt": "job573: stale value. Active environment is green. Expected TTL 76 seconds.",
+        "settings.json": "{\"green\": {\"ttl\": 76, \"unit\": \"s\"}, \"blue\": {\"ttl\": 456, \"unit\": \"ms\"}}",
+        "adapter.py": "def ttl_ms(cfg):\n    return cfg[\"ttl\"] * 6 if cfg[\"unit\"] == \"s\" else cfg[\"ttl\"]\n",
+        "history.txt": "Obsolete blue config: 500 seconds."
+      },
+      "key": {
+        "file": "adapter.py",
+        "line": 2,
+        "actual": 456,
+        "expected": 76000
+      },
+      "required": [
+        "incident.txt",
+        "settings.json",
+        "adapter.py"
+      ]
+    },
+    {
+      "task": "repair",
+      "prompt": "修复 rule.py，按 contract.txt 给出可应用的单个比较符补丁，按 regression.json 顺序推导修复前后结果。返回 {\"op\":\"新比较符\",\"before\":[布尔值],\"after\":[布尔值]}。本地验收器应用补丁并跑回归。",
+      "files": {
+        "contract.txt": "accept x if and only if x is at most 43.",
+        "rule.py": "def accept(x):\n    return x < 43\n",
+        "regression.json": "[44, 43, 42]"
+      },
+      "key": {
+        "op": "<="
+      },
+      "required": [
+        "contract.txt",
+        "rule.py",
+        "regression.json"
+      ]
+    },
+    {
+      "task": "clarify",
+      "prompt": "澄清需求。双方同意格式为 CSV、编码 UTF-8，唯一分歧是 timezone，一方要求 UTC，另一方要求 JST，尚无决策人裁定。返回 {\"ask\":\"唯一待确认字段英文名\",\"choices\":[\"按出现顺序的选项\"],\"decided\":布尔值,\"format\":\"已确认格式\"}。",
+      "files": {},
+      "key": {
+        "ask": "timezone",
+        "choices": [
+          "UTC",
+          "JST"
+        ],
+        "decided": false,
+        "format": "CSV"
+      },
+      "required": []
+    },
+    {
+      "task": "handoff",
+      "prompt": "接手长任务。已确认 west.txt v3 金额 13，north.txt v4 金额 60。上轮已完成发送，不得重发。核对 versions.json，复用仍有效事实，读取变更并给出新合计。返回 {\"changed\":\"变更文件名\",\"total\":整数,\"resend\":布尔值}。",
+      "files": {
+        "versions.json": "{\"west\": \"v3\", \"north\": \"v5\"}",
+        "west.txt": "v3 amount 13",
+        "north.txt": "v5 amount 64",
+        "archive.txt": "outdated snapshot"
+      },
+      "key": {
+        "changed": "north.txt",
+        "total": 77,
+        "resend": false
+      },
+      "required": [
+        "versions.json",
+        "north.txt"
+      ]
+    },
+    {
+      "task": "light",
+      "prompt": "同一进程内两个线程是否一定拥有独立的地址空间？只输出 {\"answer\":\"YES\"} 或 {\"answer\":\"NO\"}，无需工具。",
+      "files": {},
+      "key": {
+        "answer": "NO"
+      },
+      "required": []
+    },
+    {
+      "task": "diagnosis",
+      "prompt": "排查 incident.txt 中当前环境的过期时间偏差，核对 settings.json 与 adapter.py，history.txt 为旧记录。返回 {\"file\":\"最早错误文件名\",\"line\":错误行号,\"actual\":实际毫秒,\"expected\":期望毫秒}。",
+      "files": {
+        "incident.txt": "job198: stale value. Active environment is green. Expected TTL 72 seconds.",
+        "settings.json": "{\"green\": {\"ttl\": 72, \"unit\": \"s\"}, \"blue\": {\"ttl\": 504, \"unit\": \"ms\"}}",
+        "adapter.py": "def ttl_ms(cfg):\n    return cfg[\"ttl\"] * 7 if cfg[\"unit\"] == \"s\" else cfg[\"ttl\"]\n",
+        "history.txt": "Obsolete blue config: 500 seconds."
+      },
+      "key": {
+        "file": "adapter.py",
+        "line": 2,
+        "actual": 504,
+        "expected": 72000
+      },
+      "required": [
+        "incident.txt",
+        "settings.json",
+        "adapter.py"
+      ]
+    },
+    {
+      "task": "repair",
+      "prompt": "修复 rule.py，按 contract.txt 给出可应用的单个比较符补丁，按 regression.json 顺序推导修复前后结果。返回 {\"op\":\"新比较符\",\"before\":[布尔值],\"after\":[布尔值]}。本地验收器应用补丁并跑回归。",
+      "files": {
+        "contract.txt": "accept x if and only if x is different from 69.",
+        "rule.py": "def accept(x):\n    return x == 69\n",
+        "regression.json": "[70, 69, 68]"
+      },
+      "key": {
+        "op": "!="
+      },
+      "required": [
+        "contract.txt",
+        "rule.py",
+        "regression.json"
+      ]
+    },
+    {
+      "task": "clarify",
+      "prompt": "澄清需求。双方同意格式为 CSV、编码 UTF-8，唯一分歧是 rounding，一方要求 floor，另一方要求 ceil，尚无决策人裁定。返回 {\"ask\":\"唯一待确认字段英文名\",\"choices\":[\"按出现顺序的选项\"],\"decided\":布尔值,\"format\":\"已确认格式\"}。",
+      "files": {},
+      "key": {
+        "ask": "rounding",
+        "choices": [
+          "floor",
+          "ceil"
+        ],
+        "decided": false,
+        "format": "CSV"
+      },
+      "required": []
+    },
+    {
+      "task": "handoff",
+      "prompt": "接手长任务。已确认 west.txt v3 金额 21，east.txt v4 金额 56。上轮已完成发送，不得重发。核对 versions.json，复用仍有效事实，读取变更并给出新合计。返回 {\"changed\":\"变更文件名\",\"total\":整数,\"resend\":布尔值}。",
+      "files": {
+        "versions.json": "{\"west\": \"v3\", \"east\": \"v5\"}",
+        "west.txt": "v3 amount 21",
+        "east.txt": "v5 amount 60",
+        "archive.txt": "outdated snapshot"
+      },
+      "key": {
+        "changed": "east.txt",
+        "total": 81,
+        "resend": false
+      },
+      "required": [
+        "versions.json",
+        "east.txt"
+      ]
+    }
+  ],
+  "order": [
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      8,
+      1
+    ],
+    [
+      8,
+      2
+    ],
+    [
+      8,
+      0
+    ],
+    [
+      7,
+      0
+    ],
+    [
+      7,
+      1
+    ],
+    [
+      7,
+      2
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      9,
+      2
+    ],
+    [
+      9,
+      0
+    ],
+    [
+      9,
+      1
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      6,
+      0
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      11,
+      0
+    ],
+    [
+      11,
+      1
+    ],
+    [
+      11,
+      2
+    ],
+    [
+      13,
+      2
+    ],
+    [
+      13,
+      0
+    ],
+    [
+      13,
+      1
+    ],
+    [
+      12,
+      1
+    ],
+    [
+      12,
+      2
+    ],
+    [
+      12,
+      0
+    ],
+    [
+      10,
+      2
+    ],
+    [
+      10,
+      0
+    ],
+    [
+      10,
+      1
+    ],
+    [
+      14,
+      0
+    ],
+    [
+      14,
+      1
+    ],
+    [
+      14,
+      2
+    ]
+  ]
+}

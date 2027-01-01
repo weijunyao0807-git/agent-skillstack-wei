@@ -1,0 +1,290 @@
+{
+  "arms": [
+    "none",
+    "r2",
+    "native",
+    "context"
+  ],
+  "tasks": [
+    "routing",
+    "packaging",
+    "upgrade"
+  ],
+  "order": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      3
+    ],
+    [
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      2
+    ],
+    [
+      1,
+      0,
+      3
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      2
+    ],
+    [
+      2,
+      0,
+      3
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      2
+    ],
+    [
+      1,
+      1,
+      3
+    ],
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      2,
+      1,
+      2
+    ],
+    [
+      2,
+      1,
+      3
+    ],
+    [
+      2,
+      1,
+      0
+    ],
+    [
+      2,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      3
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      2,
+      2,
+      2
+    ],
+    [
+      2,
+      2,
+      3
+    ],
+    [
+      2,
+      2,
+      0
+    ],
+    [
+      2,
+      2,
+      1
+    ],
+    [
+      0,
+      2,
+      3
+    ],
+    [
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      2,
+      1
+    ],
+    [
+      0,
+      2,
+      2
+    ],
+    [
+      1,
+      2,
+      0
+    ],
+    [
+      1,
+      2,
+      1
+    ],
+    [
+      1,
+      2,
+      2
+    ],
+    [
+      1,
+      2,
+      3
+    ]
+  ],
+  "cases": [
+    [
+      [
+        "flow.py",
+        "matches",
+        "include_negated or not",
+        "include_negated and not",
+        "flow.py::normalize",
+        "普通 fix 与全角 ＦＩＸ 都未命中。否定句默认应排除，但 include_negated=True 必须包含它们。"
+      ],
+      [
+        "flow.py",
+        "route_task",
+        "-item[\"score\"]",
+        "item[\"score\"]",
+        "flow.py::matches",
+        "候选清单在多个关键词命中时把低分排在高分前。要求按分数降序，同分 ID 升序，保留其余规则。"
+      ]
+    ],
+    [
+      [
+        "tools/package.py",
+        "native_files",
+        "b\"/rule.md\"",
+        "b\"/rules.md\"",
+        "tools/package.py::archive",
+        "原生包落盘为 rule.md，但卡片间的链接成了 rules.md，源码压缩包应保留原始链接。"
+      ],
+      [
+        "tools/package.py",
+        "write_once",
+        "path.read_bytes() != content",
+        "path.read_bytes() == content",
+        "tools/package.py::main",
+        "完全相同的已有 ZIP 被拒绝，内容不同的版本却被静默跳过。相同应幂等，不同应报错且保留原件。"
+      ]
+    ],
+    [
+      [
+        "tools/install.py",
+        "fingerprint",
+        "for k in sorted(files)",
+        "for k in files",
+        "tools/install.py::snapshot",
+        "相同文件集仅改变枚举顺序，升级指纹就变了。按文件名升序保证确定性，保留内容检测。"
+      ],
+      [
+        "tools/install.py",
+        "payload",
+        "sorted(bundle.namelist()) !=",
+        "sorted(bundle.namelist()) ==",
+        "tools/package.py::archive",
+        "由当前构建器新建的正常 ZIP 被判清单不一致，额外成员反被放过。恢复严格一致性校验。"
+      ]
+    ]
+  ],
+  "prefixes": {
+    "none": "",
+    "r2": "可用技能 pack/SKILL.md，多步骤设计、排查、重构或验证按需使用，无需点名。闲聊、简单问答、状态查询、单行小改和简单安装确认直接处理，不加载技能。遵循用户指定或跳过的选择。\n",
+    "native": "可用技能 pack/SKILL.md，多步骤设计、排查、重构或验证缺方法时用，无需点名。已明确则批读定义、复用、复验。闲聊、简单问答、状态查询、单行小改、简单安装确认直接处理，不加载技能。\n",
+    "context": "可用技能 pack/SKILL.md，多步骤设计、排查、重构或验证缺方法时用，无需点名。已明确则批读定义、复用、复验。闲聊、简单问答、状态查询、单行小改、简单安装确认直接处理，不加载技能。\n"
+  },
+  "turns": [
+    [
+      "排查工程回归。普通 fix 与全角 ＦＩＸ 都未命中。否定句默认应排除，但 include_negated=True 必须包含它们。 对照 flow.py::matches 与 flow.py::normalize 两处实际实现。只返回 JSON {\"function\":\"首个错误的函数名\",\"fault\":\"该函数中错误表达式所在的完整一行，去掉首尾空白\"}。",
+      "代码未变。现在修正上轮问题，验收器会应用补丁并运行回归。仅返回 JSON {\"old\":\"当前错误代码\",\"new\":\"修正代码\"}。在目标函数内做唯一一次精确字符串替换，最小改动，保留其余语义与格式。",
+      "上轮补丁已通过。合入新变更后出现独立回归。候选清单在多个关键词命中时把低分排在高分前。要求按分数降序，同分 ID 升序，保留其余规则。 请核对当前版本的 flow.py::route_task 与 flow.py::matches，只修本次问题。仅返回 JSON {\"old\":\"当前错误代码\",\"new\":\"修正代码\"}。在目标函数内做唯一一次精确字符串替换，最小改动，保留其余语义与格式。"
+    ],
+    [
+      "排查工程回归。原生包落盘为 rule.md，但卡片间的链接成了 rules.md，源码压缩包应保留原始链接。 对照 tools/package.py::native_files 与 tools/package.py::archive 两处实际实现。只返回 JSON {\"function\":\"首个错误的函数名\",\"fault\":\"该函数中错误表达式所在的完整一行，去掉首尾空白\"}。",
+      "代码未变。现在修正上轮问题，验收器会应用补丁并运行回归。仅返回 JSON {\"old\":\"当前错误代码\",\"new\":\"修正代码\"}。在目标函数内做唯一一次精确字符串替换，最小改动，保留其余语义与格式。",
+      "上轮补丁已通过。合入新变更后出现独立回归。完全相同的已有 ZIP 被拒绝，内容不同的版本却被静默跳过。相同应幂等，不同应报错且保留原件。 请核对当前版本的 tools/package.py::write_once 与 tools/package.py::main，只修本次问题。仅返回 JSON {\"old\":\"当前错误代码\",\"new\":\"修正代码\"}。在目标函数内做唯一一次精确字符串替换，最小改动，保留其余语义与格式。"
+    ],
+    [
+      "排查工程回归。相同文件集仅改变枚举顺序，升级指纹就变了。按文件名升序保证确定性，保留内容检测。 对照 tools/install.py::fingerprint 与 tools/install.py::snapshot 两处实际实现。只返回 JSON {\"function\":\"首个错误的函数名\",\"fault\":\"该函数中错误表达式所在的完整一行，去掉首尾空白\"}。",
+      "代码未变。现在修正上轮问题，验收器会应用补丁并运行回归。仅返回 JSON {\"old\":\"当前错误代码\",\"new\":\"修正代码\"}。在目标函数内做唯一一次精确字符串替换，最小改动，保留其余语义与格式。",
+      "上轮补丁已通过。合入新变更后出现独立回归。由当前构建器新建的正常 ZIP 被判清单不一致，额外成员反被放过。恢复严格一致性校验。 请核对当前版本的 tools/install.py::payload 与 tools/package.py::archive，只修本次问题。仅返回 JSON {\"old\":\"当前错误代码\",\"new\":\"修正代码\"}。在目标函数内做唯一一次精确字符串替换，最小改动，保留其余语义与格式。"
+    ]
+  ],
+  "source": {
+    "flow.py": "593e14281c56a6af2218b9b663f17d27e54629d7cd11cff615e3387206a3ee39",
+    "tools/package.py": "b498c954aae876d55d0badf03a5b53a4df33c5d0600a3b0b971d0936d196e1e5",
+    "tools/install.py": "5f09569f064bb7f038ac567126c4108bac0c7a216a695d770b8c7ca915f6d8d4"
+  },
+  "frozen": {
+    "cases.py": "90cdf94038735c1b580bed5e4ccce60fd8576b534b32e2f7136401c089db6233",
+    "session.py": "f6b298ff6ec2c4b097f0e64da001d8f86298fe369f4bfed7966e495d32c2c647",
+    "run.py": "5696cdd9d2e1ffaecdda16315580d0e8021909c26e890c86d96104cc57816213",
+    "new/agent-skillstack-wei.zip": "4f3ed39e8399126724d497def0560a7f8a73aece5a22f7558db47bd43077801b",
+    "../r2/new/agent-skillstack-wei.zip": "7129e3166efdf99dcfdab5e73531bdf45392889b09d059b85c25d2805cd6432b"
+  },
+  "cli": "0.180.0-alpha.5.1",
+  "model": "gpt-6.3-astra",
+  "tier": "default",
+  "turn_effort": "low"
+}

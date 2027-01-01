@@ -1,0 +1,153 @@
+{
+  "arms": [
+    "none",
+    "context",
+    "fixed"
+  ],
+  "tasks": [
+    "routing",
+    "packaging",
+    "upgrade"
+  ],
+  "order": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      2
+    ],
+    [
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      2
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      2
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      1
+    ]
+  ],
+  "cases": [
+    [
+      [
+        "flow.py",
+        "normalize",
+        "\"NFKC\"",
+        "\"NFC\"",
+        "flow.py::matches",
+        "全角 ＦＩＸ 在规范化后仍然不等于 fix，需做兼容性组合规范化并保留大小写折叠。"
+      ],
+      [
+        "flow.py",
+        "route_task",
+        "selected = \"resume\"",
+        "selected = \"pause\"",
+        "flow.py::matches",
+        "继续上次工作被误派到暂停，接手应走 resume，同时保留显式暂停优先。"
+      ]
+    ],
+    [
+      [
+        "tools/package.py",
+        "archive",
+        "0o100644",
+        "0o100600",
+        "tools/package.py::native_files",
+        "分发 ZIP 中普通文件缺少组读和其他用户读权限。打包应固定为普通文件、权限 0644。"
+      ],
+      [
+        "tools/package.py",
+        "native_files",
+        "name.replace(\"/SKILL.md\", \"/rule.md\")",
+        "name.replace(\"/SKILL.md\", \"/guide.md\")",
+        "tools/package.py::archive",
+        "卡片被输出为 guide.md，但正文引用 rule.md。保持原有引用，恢复统一落盘名。"
+      ]
+    ],
+    [
+      [
+        "tools/install.py",
+        "fingerprint",
+        "+ sha256(files[k]).digest()",
+        "+ b\"\"",
+        "tools/install.py::snapshot",
+        "文件内容改变、名称不变时指纹仍旧相同。每个名称和空字节后应拼接文件内容的 SHA256 二进制摘要。"
+      ],
+      [
+        "tools/install.py",
+        "payload",
+        "!= len(files)",
+        "== len(files)",
+        "tools/package.py::native_files",
+        "正常包被错误拦截。忽略大小写后数量减少时才应拒绝重名，保留其他验证。"
+      ]
+    ]
+  ],
+  "prefixes": {
+    "none": "",
+    "context": "可用技能 pack/SKILL.md，多步骤设计、排查、重构或验证缺方法时用，无需点名。已明确则批读定义、复用、复验。闲聊、简单问答、状态查询、单行小改、简单安装确认直接处理，不加载技能。\n",
+    "fixed": "可用技能 pack/SKILL.md，多步骤设计、排查、重构或验证缺方法时用，无需点名。已明确则批读定义、复用、复验。闲聊、简单问答、状态查询、单行小改、简单安装确认直接处理，不加载技能。\n"
+  },
+  "turns": [
+    [
+      "排查工程回归。全角 ＦＩＸ 在规范化后仍然不等于 fix，需做兼容性组合规范化并保留大小写折叠。 对照 flow.py::normalize 与 flow.py::matches 两处实际实现。只返回 JSON {\"function\":\"首个错误的函数名\",\"fault\":\"该函数中错误表达式所在的完整一行，去掉首尾空白\"}。",
+      "代码未变。现在修正上轮问题，验收器会应用补丁并运行回归。仅返回 JSON {\"old\":\"当前错误代码\",\"new\":\"修正代码\"}。在目标函数内做唯一一次精确字符串替换，最小改动，保留其余语义与格式。",
+      "上轮补丁已通过。合入新变更后出现独立回归。继续上次工作被误派到暂停，接手应走 resume，同时保留显式暂停优先。 请核对当前版本的 flow.py::route_task 与 flow.py::matches，只修本次问题。仅返回 JSON {\"old\":\"当前错误代码\",\"new\":\"修正代码\"}。在目标函数内做唯一一次精确字符串替换，最小改动，保留其余语义与格式。"
+    ],
+    [
+      "排查工程回归。分发 ZIP 中普通文件缺少组读和其他用户读权限。打包应固定为普通文件、权限 0644。 对照 tools/package.py::archive 与 tools/package.py::native_files 两处实际实现。只返回 JSON {\"function\":\"首个错误的函数名\",\"fault\":\"该函数中错误表达式所在的完整一行，去掉首尾空白\"}。",
+      "代码未变。现在修正上轮问题，验收器会应用补丁并运行回归。仅返回 JSON {\"old\":\"当前错误代码\",\"new\":\"修正代码\"}。在目标函数内做唯一一次精确字符串替换，最小改动，保留其余语义与格式。",
+      "上轮补丁已通过。合入新变更后出现独立回归。卡片被输出为 guide.md，但正文引用 rule.md。保持原有引用，恢复统一落盘名。 请核对当前版本的 tools/package.py::native_files 与 tools/package.py::archive，只修本次问题。仅返回 JSON {\"old\":\"当前错误代码\",\"new\":\"修正代码\"}。在目标函数内做唯一一次精确字符串替换，最小改动，保留其余语义与格式。"
+    ],
+    [
+      "排查工程回归。文件内容改变、名称不变时指纹仍旧相同。每个名称和空字节后应拼接文件内容的 SHA256 二进制摘要。 对照 tools/install.py::fingerprint 与 tools/install.py::snapshot 两处实际实现。只返回 JSON {\"function\":\"首个错误的函数名\",\"fault\":\"该函数中错误表达式所在的完整一行，去掉首尾空白\"}。",
+      "代码未变。现在修正上轮问题，验收器会应用补丁并运行回归。仅返回 JSON {\"old\":\"当前错误代码\",\"new\":\"修正代码\"}。在目标函数内做唯一一次精确字符串替换，最小改动，保留其余语义与格式。",
+      "上轮补丁已通过。合入新变更后出现独立回归。正常包被错误拦截。忽略大小写后数量减少时才应拒绝重名，保留其他验证。 请核对当前版本的 tools/install.py::payload 与 tools/package.py::native_files，只修本次问题。仅返回 JSON {\"old\":\"当前错误代码\",\"new\":\"修正代码\"}。在目标函数内做唯一一次精确字符串替换，最小改动，保留其余语义与格式。"
+    ]
+  ],
+  "source": {
+    "flow.py": "593e14281c56a6af2218b9b663f17d27e54629d7cd11cff615e3387206a3ee39",
+    "tools/package.py": "b498c954aae876d55d0badf03a5b53a4df33c5d0600a3b0b971d0936d196e1e5",
+    "tools/install.py": "5f09569f064bb7f038ac567126c4108bac0c7a216a695d770b8c7ca915f6d8d4"
+  },
+  "frozen": {
+    "fresh.py": "b8806ae869835fb3c9a46476ba96c2f4a54a100ee75dc1c36d23638c994dde4f",
+    "session.py": "f6b298ff6ec2c4b097f0e64da001d8f86298fe369f4bfed7966e495d32c2c647",
+    "follow.py": "1ae5e24be2c748b6874cd1a5d7e6fa7a38c73770cb0594d51716d6eec4dbe4ca",
+    "final/agent-skillstack-wei.zip": "bfae1b882d132abccb23e4a86c5da536cb343d95903e1c517e24d4dd0e2cf859",
+    "../r2/new/agent-skillstack-wei.zip": "7129e3166efdf99dcfdab5e73531bdf45392889b09d059b85c25d2805cd6432b"
+  },
+  "cli": "0.180.0-alpha.5.1",
+  "model": "gpt-6.3-astra",
+  "tier": "default",
+  "turn_effort": "low"
+}

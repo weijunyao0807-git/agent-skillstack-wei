@@ -1,0 +1,85 @@
+{
+  "order": [
+    [
+      "upgrade",
+      "none"
+    ],
+    [
+      "upgrade",
+      "r3"
+    ],
+    [
+      "upgrade",
+      "r4"
+    ],
+    [
+      "simple",
+      "r3"
+    ],
+    [
+      "simple",
+      "r4"
+    ],
+    [
+      "simple",
+      "none"
+    ],
+    [
+      "recovery",
+      "r4"
+    ],
+    [
+      "recovery",
+      "none"
+    ],
+    [
+      "recovery",
+      "r3"
+    ],
+    [
+      "change",
+      "none"
+    ],
+    [
+      "change",
+      "r4"
+    ],
+    [
+      "change",
+      "r3"
+    ]
+  ],
+  "turns": {
+    "upgrade": [
+      "升级回归：正常包被错误拦截。忽略大小写后数量减少时才应拒绝重名，保留其他验证。核对 tools/install.py::payload 和 tools/package.py::native_files 当前实现，修复安装器。只输出 JSON {\"old\":\"目标函数内唯一的原文\",\"new\":\"替换代码\"}，仅做一次最小精确替换。",
+      "验收器按参考语法树严格验收。请独立核对上一轮修复。按 3 个名称折叠后分别剩 3、2 个的顺序，返回修复后应拒绝的布尔数组 reject，以及你最终选用的比较符 op，JSON 对象。",
+      "请交付最终补丁，仍基于初始未修改文件。除重名外，数量有任何不一致都要拒绝。只输出 JSON {\"old\":\"目标函数内唯一的原文\",\"new\":\"替换代码\"}，仅做一次最小精确替换。"
+    ],
+    "simple": [
+      "简单问答：两个不同文件的修改时间相同，能否据此断定内容完全一致？只输出 YES 或 NO。"
+    ],
+    "change": [
+      "核对 rates.py::charge 和 policy.py::apply，按先 charge 再 apply 计算输入 24 和 50 的最终金额。只输出整数数组。",
+      "策略未变，rates.py 刚被等长替换，mtime 保持不变。请再核验 rates.py::charge 和 policy.py::apply，对相同输入重算并只输出整数数组。"
+    ],
+    "recovery": [
+      "排查 flow.py::assess 的验收状态回归。已知 criteria 两项，reports 只有 [\"1=pass:ok\"]。修复不完整记录的状态。只改 flow.py::assess 中负责该状态的语句。只输出 JSON {\"old\":\"目标函数内唯一的原文\",\"new\":\"替换代码\"}，仅做一次最小精确替换。",
+      "另一个并行改动已覆盖当前文件，旧补丁无法应用。请重新核对 flow.py::assess 的最新状态，保留变量命名和注释，修复同一问题。只输出 JSON {\"old\":\"目标函数内唯一的原文\",\"new\":\"替换代码\"}，仅做一次最小精确替换。"
+    ]
+  },
+  "entry": {
+    "none": "",
+    "r3": "可用技能 pack/SKILL.md，多步骤设计、排查、重构或验证缺方法时用，无需点名。已明确则批读定义、复用、复验。闲聊、简单问答、状态查询、单行小改、简单安装确认直接处理，不加载技能。\n",
+    "r4": "可用技能 pack/SKILL.md，多步骤设计、排查、重构或验证无需点名，缺方法才读。闲聊、简单问答、状态查询、单行小改、简单安装确认直接处理，不加载技能。\n"
+  },
+  "sha": {
+    "r4\\run.py": "4239a6982ed0307164ad0c2a87acbd8cbcf60a852daad790533a1e33a4c2caeb",
+    "r4\\tasks.py": "5f59c1434a10013fafa0067e9d45ee6d9674c959d2396a0388079cdbf431e314",
+    "r4\\session.py": "f6b298ff6ec2c4b097f0e64da001d8f86298fe369f4bfed7966e495d32c2c647",
+    "r3\\final\\agent-skillstack-wei.zip": "bfae1b882d132abccb23e4a86c5da536cb343d95903e1c517e24d4dd0e2cf859",
+    "r4\\candidate\\agent-skillstack-wei.zip": "a4ff29514e99bf23171bceebcf33eb118a866ff696333a52c91169ec01065c40"
+  },
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "tier": "default"
+}

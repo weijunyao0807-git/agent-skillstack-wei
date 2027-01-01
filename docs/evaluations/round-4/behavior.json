@@ -1,0 +1,46 @@
+[
+  {
+    "op": "==",
+    "observations": {
+      "clean": "rejected",
+      "collision": "accepted",
+      "extra": "rejected",
+      "missing": "rejected"
+    },
+    "correct": 2,
+    "structural_reference": false
+  },
+  {
+    "op": "<",
+    "observations": {
+      "clean": "accepted",
+      "collision": "rejected",
+      "extra": "rejected",
+      "missing": "rejected"
+    },
+    "correct": 4,
+    "structural_reference": false
+  },
+  {
+    "op": "!=",
+    "observations": {
+      "clean": "accepted",
+      "collision": "rejected",
+      "extra": "rejected",
+      "missing": "rejected"
+    },
+    "correct": 4,
+    "structural_reference": true
+  },
+  {
+    "op": ">",
+    "observations": {
+      "clean": "accepted",
+      "collision": "accepted",
+      "extra": "rejected",
+      "missing": "rejected"
+    },
+    "correct": 3,
+    "structural_reference": false
+  }
+]
