@@ -1,4 +1,4 @@
-# agent-skillstack-wei · 通用 AI 工程技能栈
+# agent-skillstack-wei
 
 [English](https://github.com/weijunyao0807-git/agent-skillstack-wei/blob/main/README.en.md) · [发行记录](https://github.com/weijunyao0807-git/agent-skillstack-wei/releases) · [贡献指南](https://github.com/weijunyao0807-git/agent-skillstack-wei/blob/main/CONTRIBUTING.md)
 
@@ -81,6 +81,10 @@ ZIP 源码归档名称为 agent-skillstack-wei.zip；Codex 原生安装目录构
 | Windows | 提供 PowerShell 冒烟测试；以本机执行许可为准 |
 
 目前没有可复现的节省 token 比例或任务成功率基准，不承诺具体提升。项目维护资料：[更新记录](https://github.com/weijunyao0807-git/agent-skillstack-wei/blob/main/CHANGELOG.md) · [发行与验证清单](https://github.com/weijunyao0807-git/agent-skillstack-wei/blob/main/docs/RELEASING.md) · [安全与隐私](https://github.com/weijunyao0807-git/agent-skillstack-wei/blob/main/SECURITY.md)。核心规则以简体中文为主，项目入口和维护资料提供中英双语。
+
+[离线对照评测](docs/EVALUATION.md)提供固定样本、复现命令和实测记录格式。简单请求可返回 `direct`，无需读取流程。
+
+[本地按需提取 Python 定义](docs/CONTEXT.md)可为支持预处理的宿主减少文件往返。普通安装不自动运行脚本。
 
 ## 来源与归属
 

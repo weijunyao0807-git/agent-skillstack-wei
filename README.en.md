@@ -1,4 +1,4 @@
-# agent-skillstack-wei · General-purpose AI engineering skill stack
+# agent-skillstack-wei
 
 [简体中文](README.md)
 
@@ -66,6 +66,10 @@ Use `--flow` to select a workflow explicitly, `--format json` for structured out
 | Windows | PowerShell smoke-test script included; run where local execution policy permits |
 
 Build native content with `python -B tools/package.py codex` to `dist/agent-skillstack-wei/`. This converts nested skill files into rule files so the host sees one root SKILL.md. Do not copy the entire source tree into a native skill directory. See [release checklist](https://github.com/weijunyao0807-git/agent-skillstack-wei/blob/main/docs/RELEASING.md) for tests, checksums, and release gates. No measured token-savings or quality guarantee is claimed.
+
+[Offline evaluation](docs/EVALUATION.md) includes fixed cases, replay commands and a live measurement template. Simple requests can return `direct` without loading a workflow.
+
+[Local Python context selection](docs/CONTEXT.md) can reduce file round trips in hosts with preprocessing. The native installation runs no scripts.
 
 ## License and attribution
 

@@ -24,7 +24,8 @@ class Package(unittest.TestCase):
         cls.native = PKG.native_files(cls.sources)
 
     def test_manifest_matches_source_only(self):
-        expected = {".gitattributes", ".gitignore", "AGENTS.md", "README.md", "SKILL.md",
+        expected = {".gitattributes", ".gitignore", "AGENTS.md", "README.md",
+                    "README.en.md", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", "SKILL.md",
                     "START.md", "ROUTES.md", "flow.py", "LICENSE.md", "THIRD_PARTY_NOTICES.md"}
         for directory in ("adapters", "agents", "docs", "principles", "registry", "skills",
                           "tests", "tools", "workflows"):
@@ -53,6 +54,18 @@ class Package(unittest.TestCase):
         self.assertEqual(self.native["principles/README.md"].count(b"\n## "), 24)
         self.assertIn("agents/openai.yaml", self.native)
         self.assertFalse(any(name.endswith((".py", ".json", ".ps1")) for name in self.native))
+
+    def test_project_identity(self):
+        name = "agent-skillstack-wei"
+        self.assertEqual(PKG.NAME, name)
+        for page in ("README.md", "README.en.md", "START.md"):
+            self.assertEqual(self.sources[page].decode().splitlines()[0], "# " + name)
+        self.assertIn(f'display_name: "{name}"', self.native["agents/openai.yaml"].decode())
+        self.assertIn("name: " + name, self.native["SKILL.md"].decode().splitlines())
+        for path, data in self.sources.items():
+            if path.endswith(".md") and path not in {"LICENSE.md", "THIRD_PARTY_NOTICES.md"}:
+                with self.subTest(path=path):
+                    self.assertNotRegex(data.decode().replace(name, ""), r"(?i)agent[\W_]*skill[\W_]*stack")
 
     def test_default_selection_in_installed_entry(self):
         meta = self.native["agents/openai.yaml"].decode("utf-8")
@@ -103,7 +116,13 @@ class Package(unittest.TestCase):
             import install
             prior = {k: v for k, v in self.native.items()
                      if k not in {"LICENSE.md", "THIRD_PARTY_NOTICES.md"}}
-            self.assertIn(install.fingerprint(prior), install.PREVIOUS)
+            # Simulate a known license-free build without freezing current Markdown.
+            from unittest.mock import patch
+            self.assertIn("4c2866da06066aa6928f04990afbb1c1eeb2cb2d65ee0f09b7e532a842d7eae9",
+                          install.PREVIOUS)
+            allow = patch.object(install, "PREVIOUS", install.PREVIOUS | {install.fingerprint(prior)})
+            allow.start()
+            self.addCleanup(allow.stop)
             with TemporaryDirectory(dir=ROOT) as tmp:
                 folder = Path(tmp)
                 dest = folder / PKG.NAME

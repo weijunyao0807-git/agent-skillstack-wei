@@ -201,7 +201,7 @@
     "id": "resume",
     "path": "workflows/resume.md",
     "name": "任务接续",
-    "triggers": ["任务接续","接续任务","继续上次","接着上次","接手任务","恢复任务","继续之前","继续任务","交接","接着做","resume","handoff","continue previous","pick up"],
+    "triggers": ["任务接续","接续任务","继续上次","接着上次","接手任务","接力续做","恢复任务","继续之前","继续任务","交接","接着做","resume","handoff","continue previous","pick up"],
     "skills": ["ketchup","recall"],
     "principles": ["context","evidence","idempotence"],
     "steps": ["找出最新有依据的检查点，核对当前范围与上次假设是否仍一致。","把已完成、失败、待验证及阻塞项分开，检查重放会带来的副作用。","给出最小可恢复动作，旧记录中的许可不视为本次授权。"],

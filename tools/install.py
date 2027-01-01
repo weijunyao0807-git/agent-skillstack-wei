@@ -13,6 +13,9 @@ from package import NAME, MANIFEST, native_files
 
 # Only exact, unmodified earlier native bundles are eligible for an upgrade.
 PREVIOUS = {
+    "76c69f397c71dca4f248747c682decaeba97e8b564936ad1daf32dfca1ec7c7a",  # round 2
+    "ca223ec5f86307ebdd5a3f2ce7784c2679a1e6833fe1efbf62a32002b14b8731",  # round 1
+    "4c2866da06066aa6928f04990afbb1c1eeb2cb2d65ee0f09b7e532a842d7eae9",  # 004b513
     "9ad57aa42d33a6aebaf7e0c83259c62bb62743bd987320a592761b5817e106ed",
     "658fffffdb18dd517ab4ddde379165eae5b64c3fadbd3a7131414d4163d75628",
     "0a44115d2e56c81f0ed9f8a313d62b18d452f3134f1b4b5da61baf45da1a041a",

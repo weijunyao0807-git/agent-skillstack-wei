@@ -92,7 +92,7 @@ def validate_row(group, row):
         raise ValueError(f"{row['id']} 至少需要两份独立的分工建议")
 
 
-def load_catalog():
+def load_catalog(assistants=ADAPTERS):
     tables, used = {}, set()
     for group in SCHEMA:
         rows = json.loads(read_bundled(f"registry/{group}.json"), object_pairs_hook=unique_object)
@@ -119,7 +119,7 @@ def load_catalog():
         entry = core.get(key) or tables["skills"].get(key, {})
         if not required.issubset(entry.get("gates", [])):
             raise ValueError(f"{key} 缺少必要的人工确认边界")
-    adapters = {key: read_bundled(f"adapters/{key}.md") for key in ADAPTERS}
+    adapters = {key: read_bundled(f"adapters/{key}.md") for key in assistants}
     if not all(adapters.values()):
         raise ValueError("助手模板为空")
     return tables, adapters
@@ -146,6 +146,14 @@ def matches(text, term, *, include_negated=False):
     return False
 
 
+# Accept a single, bounded request only. A second clause can change the outcome.
+LIGHT = re.compile(
+    r"(?:你好|谢谢|hello|hi|thanks|(?:安装好|装好|安装成功)了吗|is it installed|"
+    r"(?:什么是|解释一下|what is |what's )[^,。.!?;、]{1,48}|"
+    r"(?:只改一行|单行修改)[^,。.!?;、]{0,24}|"
+    r"[^,。.!?;、]{0,20}进度(?:如何|怎么样|怎样)|进度|status update)[。.!?]*$")
+
+
 def route_task(text, flows, override, skills):
     if override:
         if override not in flows:
@@ -153,13 +161,18 @@ def route_task(text, flows, override, skills):
         return {"id": override, "method": "explicit", "candidates": []}
     ranked = []
     lead = re.sub(r"^(?:请|帮我|先|请帮我|麻烦|please\s+)+", "", text)
+    if LIGHT.fullmatch(lead) and not re.search(r"并(?!行|发)|然后|接着|再|\band\b|\bthen\b", lead):
+        return {"id": "direct", "method": "direct", "candidates": []}
+    focus = re.match(r"(?:只做|只需|仅做|只|仅|only )([^,。.!?;]+)", lead)
     # Only cards with an explicit trigger compete with full workflows.
     for key, entry in {**flows, **skills}.items():
         hits = [term for term in entry.get("triggers", ()) if matches(text, term)]
         if hits:
             def score(term):
                 token = normalize(term)
-                return 2 * len(token) + int(lead.startswith(token))
+                # Primary scope outranks incidental terms. Count each route once.
+                scoped = bool(focus and matches(focus[1], term))
+                return 2 * len(token) + int(lead.startswith(token)) + 100 * scoped
             best = max(hits, key=score)
             ranked.append({"id": key, "term": best, "score": score(best)})
     ranked.sort(key=lambda item: (-item["score"], item["id"]))
@@ -168,10 +181,17 @@ def route_task(text, flows, override, skills):
         method = "fallback"
     elif any(hit["id"] == "pause" for hit in ranked):
         selected, method = "pause", "pause"
-    elif len(ranked) > 1 and ranked[0]["score"] == ranked[1]["score"]:
-        method = "ambiguous"
+    elif any(hit["id"] == "resume" and lead.startswith(normalize(hit["term"]))
+             for hit in ranked) and not focus:
+        selected = "resume"
     else:
-        selected = ranked[0]["id"]
+        tied = {hit["id"] for hit in ranked if hit["score"] == ranked[0]["score"]}
+        if tied in ({"investigate", "diagnose"}, {"investigate", "trace"}):
+            tied.remove("investigate")
+        if len(tied) == 1:
+            selected = tied.pop()
+        else:
+            method = "ambiguous"
     return {"id": selected, "method": method, "candidates": ranked}
 
 
@@ -220,8 +240,12 @@ def plan(args, catalog, adapters):
     else:
         route = route_task(text, catalog["workflows"], args.flow, catalog["skills"])
     workflow = catalog["workflows"].get(route["id"])
-    item = workflow or catalog["skills"][route["id"]]
-    skills = [catalog["skills"][key] for key in workflow["skills"]] if workflow else [item]
+    if route["id"] == "direct":
+        item = {"id": "direct", "name": "直接处理", "path": None}
+        skills = []
+    else:
+        item = workflow or catalog["skills"][route["id"]]
+        skills = [catalog["skills"][key] for key in workflow["skills"]] if workflow else [item]
     sources = ([workflow] if workflow else []) + skills
     criteria = item.get("checks", []) + [s["check"] for s in skills]
 
@@ -274,6 +298,10 @@ def literal(text):
 
 def render(p, tables, intro):
     route, safety, assessment = p["route"], p["safety"], p["assessment"]
+    if route["method"] == "direct":
+        rules = [tables["gates"][key]["rule"] for key in safety["gates"]]
+        return "\n".join(["直接处理，无需加载技能。未执行或授权任何动作。",
+                          "`" + literal(p["task"]) + "`", *rules])
     method = {"single": "单项技能", "explicit": "指定流程", "keyword": "关键词匹配",
               "fallback": "没有匹配，先调查", "ambiguous": "多项并列，先调查",
               "pause": "暂停优先"}[route["method"]]
@@ -353,7 +381,8 @@ def main(argv=None):
     args = parser().parse_args(argv)
     exit_code = 0
     try:
-        tables, adapters = load_catalog()
+        tables, adapters = load_catalog(
+            (args.assistant,) if args.command in ("plan", "skill") else ADAPTERS)
         if args.command == "check":
             counts = {group: len(rows) for group, rows in tables.items()}
             counts["adapters"] = len(adapters)
