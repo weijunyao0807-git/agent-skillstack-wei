@@ -6,22 +6,24 @@
 
 ## 安装与下载
 
-当前 GitHub 提供源码，尚无正式 Release 附件。GitHub 自动生成的 Source code ZIP 不是可执行安装包。下载或克隆源码，在源码根目录运行：
+**目前公开的安装版本： [R3 fixed 研究预发布版](https://github.com/weijunyao0807-git/agent-skillstack-wei/releases/tag/r3-fixed-2027.01.02)。** 这不是正式稳定版，也不会自动替换现有安装。源码、发行附件及实验资料均可免费查看。
+
+- [可执行安装包 agent-skillstack-wei.zip](https://github.com/weijunyao0807-git/agent-skillstack-wei/releases/download/r3-fixed-2027.01.02/agent-skillstack-wei.zip)
+- [单技能原生目录压缩包](https://github.com/weijunyao0807-git/agent-skillstack-wei/releases/download/r3-fixed-2027.01.02/agent-skillstack-wei-native.zip)
+- [SHA-256 校验文件](https://github.com/weijunyao0807-git/agent-skillstack-wei/releases/download/r3-fixed-2027.01.02/SHA256SUMS.txt)
+
+下载后对照校验文件核对 SHA-256（Windows PowerShell：`Get-FileHash .\agent-skillstack-wei.zip -Algorithm SHA256`）。GitHub 自动生成的 Source code ZIP 不是可执行安装包。使用 Python 3.10+，先在可信的安装包目录查看安装选项，再按需安装：
 
 ```shell
-python -B -m unittest discover -s tests -v
-python -B tools/package.py zip
-```
-
-这会在源码根目录生成 `agent-skillstack-wei.zip`。确认源码与安装包可信后，在可信的 `agent-skillstack-wei.zip` 所在目录执行，无需解压。需要本机已有 Python 3.10 或更新版本。
-
-```shell
+python -IBS agent-skillstack-wei.zip --help
 python -IBS agent-skillstack-wei.zip
 ```
 
 默认离线安装到当前用户的 Codex 技能目录，识别 `CODEX_HOME`。相同版本直接跳过，已知的未修改旧版可以更新，同名自定义内容保留。安装只写入本包的文字和入口元数据，不改全局指令。其他支持同类技能目录的宿主可通过 `--skills-dir` 指定目标。新助手是否会自动选用取决于宿主能否发现并加载这些规则。
 
 ## 内容
+
+以下为本仓库核心文字规则栈的结构；实际安装版本以 R3 fixed 发行附件及其内附说明为准。
 
 - 36 项独立规则卡，按入口、需求、理解、设计、协作、工程、核验、表达分类。
 - 22 条完整工作流，包括调查、修复、开发、重构、性能、验证、接续、发布与安全暂停。
@@ -62,6 +64,8 @@ python -IBS agent-skillstack-wei.zip
 
 ## 构建与本地检查
 
+如要复现 R3 fixed 发行附件，使用 [固定源码提交 a0285e09](https://github.com/weijunyao0807-git/agent-skillstack-wei/tree/a0285e09bb75c7e3c95534682e43ff197cb1fabf) 的干净源码目录，而非含评测归档的 main。开发中候选、评测归档与发行附件相互独立。
+
     python -B -m unittest discover -s tests -v
     powershell -File tests/windows.ps1
     python -B tools/package.py zip
@@ -80,7 +84,7 @@ ZIP 源码归档名称为 agent-skillstack-wei.zip；Codex 原生安装目录构
 | Python 助手 | Python 3.10+，标准库、本地运行 |
 | Windows | 提供 PowerShell 冒烟测试；以本机执行许可为准 |
 
-目前没有可复现的节省 token 比例或任务成功率基准，不承诺具体提升。项目维护资料：[更新记录](https://github.com/weijunyao0807-git/agent-skillstack-wei/blob/main/CHANGELOG.md) · [发行与验证清单](https://github.com/weijunyao0807-git/agent-skillstack-wei/blob/main/docs/RELEASING.md) · [安全与隐私](https://github.com/weijunyao0807-git/agent-skillstack-wei/blob/main/SECURITY.md)。核心规则以简体中文为主，项目入口和维护资料提供中英双语。
+[七轮实验与逐次数据](docs/evaluations/README.md) 已公开；R3 fixed 为暂选研究候选，试验范围、通过标准、敏感性和反例均按轮次独立报告。R3 fixed 的部分实验使用明确启用的本地预处理辅助工具，普通文字技能不会自动执行该脚本。结果不能推广为普遍省 Token、节省费用或提高任务成功率的承诺。项目维护资料：[更新记录](https://github.com/weijunyao0807-git/agent-skillstack-wei/blob/main/CHANGELOG.md) · [发行与验证清单](https://github.com/weijunyao0807-git/agent-skillstack-wei/blob/main/docs/RELEASING.md) · [安全与隐私](https://github.com/weijunyao0807-git/agent-skillstack-wei/blob/main/SECURITY.md)。核心规则以简体中文为主，项目入口和维护资料提供中英双语。
 
 ## 来源与归属
 

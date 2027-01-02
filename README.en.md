@@ -6,22 +6,24 @@ An independent, open-source collection of engineering guidance for AI-assisted d
 
 ## Get started
 
-The GitHub repository contains the source. **There is currently no published GitHub Release or verified downloadable installer asset.** GitHub's generic source ZIP is not the executable installer. Download or clone the source, open its root directory, and use Python 3.10+:
+**Current public installer: [R3 fixed research pre-release](https://github.com/weijunyao0807-git/agent-skillstack-wei/releases/tag/r3-fixed-2027.01.02).** It is not a verified stable release and does not replace existing installations automatically. Source code, releases and evaluation data are freely available.
+
+- [Executable installer/source ZIP](https://github.com/weijunyao0807-git/agent-skillstack-wei/releases/download/r3-fixed-2027.01.02/agent-skillstack-wei.zip)
+- [Native single-skill folder ZIP](https://github.com/weijunyao0807-git/agent-skillstack-wei/releases/download/r3-fixed-2027.01.02/agent-skillstack-wei-native.zip)
+- [SHA-256 checksums](https://github.com/weijunyao0807-git/agent-skillstack-wei/releases/download/r3-fixed-2027.01.02/SHA256SUMS.txt)
+
+Verify the downloaded checksum (Windows PowerShell: `Get-FileHash .\agent-skillstack-wei.zip -Algorithm SHA256`). GitHub's generic generated Source code ZIP is not the executable installer. With Python 3.10+, inspect trusted installer options first and install only if desired:
 
 ```sh
-python -B -m unittest discover -s tests -v
-python -B tools/package.py zip
-```
-
-This creates `agent-skillstack-wei.zip` at the source root. After inspecting and trusting the source and archive, install locally:
-
-```sh
+python -IBS agent-skillstack-wei.zip --help
 python -IBS agent-skillstack-wei.zip
 ```
 
 The offline installer targets the current user's Codex skill directory and recognizes `CODEX_HOME`. It skips identical content, updates recognized unmodified older versions, preserves custom content, and does not change global instructions. To select another compatible skill directory, use `--skills-dir`. Whether the host discovers or automatically selects the entry is host-dependent; restart or start a new session if necessary.
 
 ## What's included
+
+The following describes the repository's core text rule stack; for the actual R3 fixed installed version, consult its release asset and bundled documentation.
 
 - 36 standalone rule cards across navigation, requirements, understanding, design, collaboration, engineering, verification and communication.
 - 22 complete workflows, including investigation, fixes, features, refactoring, performance, review, handoff, release and safe pause.
@@ -65,7 +67,7 @@ Use `--flow` to select a workflow explicitly, `--format json` for structured out
 | Python helper | Python 3.10+; standard library, local execution |
 | Windows | PowerShell smoke-test script included; run where local execution policy permits |
 
-Build native content with `python -B tools/package.py codex` to `dist/agent-skillstack-wei/`. This converts nested skill files into rule files so the host sees one root SKILL.md. Do not copy the entire source tree into a native skill directory. See [release checklist](https://github.com/weijunyao0807-git/agent-skillstack-wei/blob/main/docs/RELEASING.md) for tests, checksums, and release gates. No measured token-savings or quality guarantee is claimed.
+To reproduce R3 fixed, use a clean source-only checkout of the [pinned commit a0285e09](https://github.com/weijunyao0807-git/agent-skillstack-wei/tree/a0285e09bb75c7e3c95534682e43ff197cb1fabf), rather than main with its appended evaluation archive. Development candidates, evaluation archives and release assets are distinct. Build native content with `python -B tools/package.py codex` to `dist/agent-skillstack-wei/`. This converts nested skill files into rule files so the host sees one root SKILL.md. Do not copy the entire source tree into a native skill directory. See [release checklist](https://github.com/weijunyao0807-git/agent-skillstack-wei/blob/main/docs/RELEASING.md) for tests, checksums, and release gates. [The seven-round evaluation archive](docs/evaluations/README.md) provides captured results, per-round protocols, sensitivity analyses and counterexamples. R3 fixed is a selected research candidate, not a proven optimum. Some R3 fixed experiments explicitly enabled local preprocessing; a stock text-only skill does not invoke that script automatically. Results are not universal token savings, cost reductions or success-rate guarantees.
 
 ## License and attribution
 

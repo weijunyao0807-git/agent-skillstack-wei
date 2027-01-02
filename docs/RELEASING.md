@@ -2,7 +2,7 @@
 
 ## 中文
 
-当前仓库提供源码，尚无正式 GitHub Release。普通 GitHub 自动生成的 Source code ZIP 不能代替可执行安装包。以下是今后发布的门槛，不是已执行的检查。
+当前公开版本为 [R3 fixed 研究预发布版](https://github.com/weijunyao0807-git/agent-skillstack-wei/releases/tag/r3-fixed-2027.01.02)；它不是正式稳定版。[评测归档](evaluations/README.md) 与发布附件分开保存。复现该版本应使用固定源码提交及干净源码目录，含评测归档的 main 不作为可构建发行源码。普通 GitHub 自动生成的 Source code ZIP 不能代替可执行安装包。以下是今后发布的门槛，不是已执行的检查。
 
 1. 固定待发布提交和版本，核对更新记录、许可、归属、支持平台与已知限制。先确保源码工作树清洁、没有私密信息。
 2. 在干净的本地源码目录运行：
@@ -34,7 +34,7 @@
 
 ## English
 
-The repository currently provides source code and has no public GitHub Release. The automatically generated GitHub source ZIP is not the executable installer. This checklist defines future release gates; it does not claim they have already been executed.
+The current public version is the [R3 fixed research pre-release](https://github.com/weijunyao0807-git/agent-skillstack-wei/releases/tag/r3-fixed-2027.01.02), not a stable release. The [evaluation archive](evaluations/README.md) is kept separately from release payloads. Reproduce a pinned release in a clean source-only checkout, not main with appended evaluation reports. The automatically generated GitHub source ZIP is not the executable installer. This checklist defines future release gates; it does not claim they have already been executed.
 
 1. Pin the release commit and version; review the changelog, license, attribution, compatibility and known limitations. Use a clean source checkout with no sensitive information.
 2. Run the four commands above in a clean local checkout. Run the Windows smoke-test script when its execution is permitted. Use a clean directory if different previous output exists; never force an overwrite.
